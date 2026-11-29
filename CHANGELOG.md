@@ -1,5 +1,1 @@
-- Removed the ice cave stone band fix from the CliffTree + Embers and Icicles ice caves integration, as CliffTree 4.0.3 generates the bands itself.
-- With the anti-farm package enabled, wither arrows dropped by wither skeletons with Rewithered now use the same drop rates as tipped arrows from other skeleton variants.
-- The anti-farm package now also covers parched, vindicators, guardians, elder guardians, zombie nautiluses, trader llamas, hoglins, cats, dolphins, polar bears, turtles, Deeper Delvings fiery spiders and Trailier Tales apparitions.
-- Fixed husks still dropping iron ingots with the anti-farm package enabled.
-- Fixed Variants & Ventures gelids and thickets dropping red mushrooms with the anti-farm package enabled.
+- Added `jeiMissingRecipes` to the client config (enabled in the modpack), which adds JEI example recipes for special crafting recipes from Reliable Nametags, Trailier Tales, Enderscape and Farmer's Delight that JEI can't show on its own, and a cauldron filling category for Toil and Trouble.

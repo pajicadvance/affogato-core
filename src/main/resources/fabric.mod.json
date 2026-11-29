@@ -18,6 +18,9 @@
     ],
     "sodium:config_api_user": [
       "me.pajic.affogatocore.config.ModSodiumConfig"
+    ],
+    "jei_mod_plugin": [
+      "me.pajic.affogatocore.integration.jei.AffogatoJeiPlugin"
     ]
   },
   "mixins": [

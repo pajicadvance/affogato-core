@@ -23,5 +23,6 @@ public class ModClientConfig extends Config {
     public ValidatedBoolean deleteModdedSplashTexts = new ValidatedBoolean(false);
     public ValidatedBoolean delightMapBlockLightTintFix = new ValidatedBoolean(false);
     public ValidatedBoolean suppressSwapchainOutOfDateWarning = new ValidatedBoolean(false);
+    public ValidatedBoolean jeiMissingRecipes = new ValidatedBoolean(false);
     public ValidatedBoolean langOverrides = new ValidatedBoolean(false);
 }

@@ -50,6 +50,7 @@ Client features:
 - Shader presets: If Iris is installed and shader preset files are provided, creates shader presets that can be switched from the Sodium video settings.
 - Disable LambdaBetterGrass layers.
 - Remove splash texts added by mods.
+- JEI: Show example recipes for special crafting recipes from Reliable Nametags, Trailier Tales, Enderscape and Farmer's Delight, and a cauldron filling category for Toil and Trouble.
 - Suppress the log warning about the Vulkan swapchain being out of date.
 - Fix abrupt block light color changes between biomes with the Delight-map resource pack, and make its block light color follow biome block light tints.
 

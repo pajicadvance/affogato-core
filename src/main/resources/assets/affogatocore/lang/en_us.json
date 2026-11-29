@@ -80,5 +80,7 @@
   "advancements.affogatocore.cursed_riches.title": "Cursed Riches",
   "advancements.affogatocore.cursed_riches.description": "Loot a Desert Pyramid chest. Curse books are only found in Desert Pyramids",
   "advancements.affogatocore.seasonal_worker.title": "Seasonal Worker",
-  "advancements.affogatocore.seasonal_worker.description": "Obtain a Calendar. Out of season crops grow slower, so use it to keep track of the current season"
+  "advancements.affogatocore.seasonal_worker.description": "Obtain a Calendar. Out of season crops grow slower, so use it to keep track of the current season",
+  "jei.affogatocore.cauldron_inserting": "Cauldron Filling",
+  "jei.affogatocore.cauldron_inserting.amount": "Cauldron level: %s"
 }
