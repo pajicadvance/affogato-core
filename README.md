@@ -34,6 +34,7 @@ Features:
 - Allow andesite, granite, diorite and tuff in recipes that use cobblestone variants for stone tools and crafting.
 - Prevent rerolling villager professions by breaking their workstation.
 - Suppress the log warning about world generation reading outside its write zone.
+- Send position updates every tick for minecarts using the old movement behavior, so they move as smoothly as minecarts using the experimental movement behavior.
 - Night Vision Nuke: Makes night vision unobtainable in survival by removing its brewing recipes, replacing it with invisibility in loot and suspicious stew, and removing it from advancement requirements.
 - Hard Difficulty Default: Difficulty on create world screen defaults to Hard and freshly created servers default to Hard in server.properties.
 - Guidance Advancements: Adds advancements and rewrites vanilla advancement descriptions to explain gameplay changes made by other features and supported mods. Each one is only added when the feature or mod it describes is enabled.
@@ -68,11 +69,12 @@ Packs (toggleable via config):
     - Gives wither skeletons golden swords instead of stone swords.
     - Increases jungle sapling drop chance from jungle leaves.
 - Affogato Anti-Farm Package:
-    - Removes mob drops which most resource farms rely on. Also covers Variants & Ventures mobs.
+    - Removes mob drops which most resource farms rely on. Also covers Variants & Ventures, Embers and Icicles, Deeper Delvings and Trailier Tales mobs.
     - Increases mob loot drop chances and quantities across the board.
     - Reduces the amount of iron and gold required in recipes using them.
     - Increases the amount of quartz dropped from quartz ore.
     - Prevents using wool, blaze rods, and dried kelp blocks as fuel.
+    - If Rewithered is present, matches wither skeleton wither arrow drops to stray and bogged tipped arrow drops.
 - Affogato Recipe Additions:
     - Allows crafting crying obsidian by combining obsidian and a ghast tear.
     - Allows crafting glowstone dust by combining redstone and blaze powder.

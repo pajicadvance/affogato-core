@@ -54,6 +54,7 @@
     "integration.trailiertales.CoffinSpawnerMixin",
     "integration.universal_ores.UniversalOresBlocksMixin",
     "integration.variantsandventures.VariantsAndVenturesConfigMixin",
+    "misc.ChunkMapMixin",
     "misc.HoglinMixin",
     "misc.ReplaceDiskMixin",
     "nightvision.FlowerBlockMixin",

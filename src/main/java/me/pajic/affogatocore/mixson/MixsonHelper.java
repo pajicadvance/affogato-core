@@ -60,9 +60,13 @@ public class MixsonHelper {
     }
 
     public static void registerSingleJson(String eventName, String target, Event<JsonElement> event) {
+        registerSingleJson(eventName, Mixson.DEFAULT_PRIORITY, target, event);
+    }
+
+    public static void registerSingleJson(String eventName, int priority, String target, Event<JsonElement> event) {
         Mixson.registerEvent(
                 MixsonCodecs.JSON_ELEMENT,
-                Mixson.DEFAULT_PRIORITY,
+                priority,
                 Lifetime.PERSISTENT,
                 ERROR_POLICY,
                 eventName,

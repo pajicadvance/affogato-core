@@ -35,6 +35,12 @@ public class ModDataPacks {
             if (CompatFlags.EMBERS_AND_ICICLES_LOADED) PackUtil.registerPersistentPack(
                     "anti_farm/embers_and_icicles", "Anti-farm pack - Embers and Icicles integration"
             );
+            if (CompatFlags.DEEPER_DELVINGS_LOADED) PackUtil.registerPersistentPack(
+                    "anti_farm/deeper_delvings", "Anti-farm pack - Deeper Delvings integration"
+            );
+            if (CompatFlags.TRAILIER_TALES_LOADED) PackUtil.registerPersistentPack(
+                    "anti_farm/trailiertales", "Anti-farm pack - Trailier Tales integration"
+            );
         }
     }
 }

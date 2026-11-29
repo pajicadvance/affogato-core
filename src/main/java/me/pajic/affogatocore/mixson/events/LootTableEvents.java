@@ -10,6 +10,7 @@ import me.pajic.affogatocore.CompatFlags;
 import me.pajic.affogatocore.integration.EnchantmentDisablerCompat;
 import me.pajic.affogatocore.mixson.MixsonHelper;
 import net.minecraft.resources.Identifier;
+import net.ramixin.mixson.Mixson;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -149,6 +150,46 @@ public class LootTableEvents {
                                 }
                                 """).deepCopy();
                         context.getFile().getAsJsonObject().getAsJsonArray("pools").add(pool);
+                    }
+                }
+        );
+        MixsonHelper.registerSingleJson(
+                "Match Rewithered wither arrow drops to anti-farm skeleton arrow drops",
+                Mixson.DEFAULT_PRIORITY + 100,
+                "minecraft:loot_table/entities/wither_skeleton",
+                context -> {
+                    if (!CompatFlags.REWITHERED_LOADED || !AffogatoCore.CONFIG.packs.antiFarmPack.get()) return;
+                    JsonArray pools = context.getFile().getAsJsonObject().getAsJsonArray("pools");
+                    if (pools == null) return;
+                    for (JsonElement pool : pools) {
+                        JsonArray entries = pool.getAsJsonObject().getAsJsonArray("entries");
+                        if (entries == null) continue;
+                        for (JsonElement element : entries) {
+                            JsonObject entry = element.getAsJsonObject();
+                            if (!entry.has("name") || !entry.get("name").getAsString().equals("minecraft:tipped_arrow")) continue;
+                            JsonElement modifier = entry.get("modifier");
+                            if (modifier == null || !modifier.isJsonArray()) continue;
+                            JsonArray functions = modifier.getAsJsonArray();
+                            boolean decay = false;
+                            for (JsonElement function : functions) {
+                                JsonObject obj = function.getAsJsonObject();
+                                if (obj.has("id") && obj.get("id").getAsString().equals("rewithered:decay")) decay = true;
+                            }
+                            if (!decay) continue;
+                            for (JsonElement function : functions) {
+                                JsonObject obj = function.getAsJsonObject();
+                                String type = obj.has("type") ? obj.get("type").getAsString() : "";
+                                if (type.equals("minecraft:set_count")) {
+                                    JsonObject count = new JsonObject();
+                                    count.addProperty("type", "minecraft:uniform");
+                                    count.addProperty("min", 1);
+                                    count.addProperty("max", 3);
+                                    obj.add("count", count);
+                                } else if (type.equals("minecraft:enchanted_count_increase")) {
+                                    obj.addProperty("limit", 1);
+                                }
+                            }
+                        }
                     }
                 }
         );

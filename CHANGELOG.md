@@ -1,3 +1,5 @@
-- Added `delightMapBlockLightTintFix` to the client config (enabled in the modpack), which patches the Delight-map resource pack so its block light color follows biome block light tints instead of switching abruptly between biomes.
-- Added `suppressSwapchainOutOfDateWarning` to the client config (enabled in the modpack), which suppresses the log warning about the Vulkan swapchain being out of date.
-- Added `modIntegration.clifftreeShipwreckJigsawFix` (enabled in the Affogato preset), which removes leftover jigsaw blocks with no template pool from CliffTree shipwrecks, fixing the `Couldn't find template pool reference: minecraft:` log warnings.
+- Removed the ice cave stone band fix from the CliffTree + Embers and Icicles ice caves integration, as CliffTree 4.0.3 generates the bands itself.
+- With the anti-farm package enabled, wither arrows dropped by wither skeletons with Rewithered now use the same drop rates as tipped arrows from other skeleton variants.
+- The anti-farm package now also covers parched, vindicators, guardians, elder guardians, zombie nautiluses, trader llamas, hoglins, cats, dolphins, polar bears, turtles, Deeper Delvings fiery spiders and Trailier Tales apparitions.
+- Fixed husks still dropping iron ingots with the anti-farm package enabled.
+- Fixed Variants & Ventures gelids and thickets dropping red mushrooms with the anti-farm package enabled.

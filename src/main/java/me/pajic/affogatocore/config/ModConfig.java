@@ -159,6 +159,7 @@ public class ModConfig extends Config {
         public ValidatedBoolean noVillagerRerolling = new ValidatedBoolean(false);
         public ValidatedBoolean suppressWorldgenReadWarning = new ValidatedBoolean(false);
         public ValidatedBoolean guidanceAdvancements = new ValidatedBoolean(false);
+        public ValidatedBoolean oldMinecartsUpdateEveryTick = new ValidatedBoolean(false);
     }
 
     public static class ModIntegration extends ConfigSection {
