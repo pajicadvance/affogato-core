@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import me.pajic.affogatocore.AffogatoCore;
+import me.pajic.affogatocore.CompatFlags;
 import me.pajic.affogatocore.mixson.MixsonHelper;
 
 import java.util.List;
@@ -85,5 +86,55 @@ public class TagEvents {
                     });
                 }
         );
+        if (CompatFlags.CLIFFTREE_LOADED && CompatFlags.SERENE_SEASONS_LOADED && AffogatoCore.CONFIG.modIntegration.clifftreeSereneSeasonsBiomeTags.get()) {
+            addOptionalEntries("Exclude CliffTree biomes from seasons", "sereneseasons:tags/worldgen/biome/blacklisted_biomes", CLIFFTREE_SEASONLESS_BIOMES);
+            addOptionalEntries("Add CliffTree biomes to tropical seasons", "sereneseasons:tags/worldgen/biome/tropical_biomes", CLIFFTREE_TROPICAL_BIOMES);
+            addOptionalEntries("Add CliffTree biomes to lesser seasonal color change", "sereneseasons:tags/worldgen/biome/lesser_color_change_biomes", CLIFFTREE_LESSER_COLOR_CHANGE_BIOMES);
+        }
     }
+
+    private static void addOptionalEntries(String eventName, String target, List<String> entries) {
+        MixsonHelper.registerSingleJson(
+                eventName,
+                target,
+                context -> entries.forEach(s -> {
+                    JsonObject o = new JsonObject();
+                    o.addProperty("id", s);
+                    o.addProperty("required", false);
+                    context.getFile().getAsJsonObject().getAsJsonArray("values").add(o);
+                })
+        );
+    }
+
+    private static final List<String> CLIFFTREE_SEASONLESS_BIOMES = List.of(
+            "clifftree:cold_river",
+            "clifftree:dusty_river",
+            "clifftree:warm_river",
+            "clifftree:tropical_river",
+            "clifftree:stone_ocean",
+            "clifftree:kelp_forest",
+            "clifftree:granite_shore",
+            "clifftree:diorite_shore",
+            "clifftree:gravelly_beach",
+            "clifftree:tropical_beach",
+            "clifftree:caves",
+            "clifftree:cold_caves",
+            "clifftree:dirt_caves",
+            "clifftree:lukewarm_caves",
+            "clifftree:warm_caves",
+            "clifftree:mushroom_caves",
+            "clifftree:pale_grotto"
+    );
+
+    private static final List<String> CLIFFTREE_TROPICAL_BIOMES = List.of(
+            "clifftree:desert_cliff",
+            "clifftree:oasis",
+            "clifftree:shrubland",
+            "clifftree:coniferous_badlands",
+            "clifftree:inferno"
+    );
+
+    private static final List<String> CLIFFTREE_LESSER_COLOR_CHANGE_BIOMES = List.of(
+            "clifftree:bog"
+    );
 }

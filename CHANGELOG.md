@@ -1,1 +1,1 @@
-- Fixed Affogato Language Overrides entries being overridden by other mods regardless of pack order.
+- Added `modIntegration.clifftreeSereneSeasonsBiomeTags` (enabled in the Affogato preset), which adds CliffTree biomes to Serene Seasons biome tags to match their vanilla counterparts.

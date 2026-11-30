@@ -43,6 +43,7 @@ Mod integration:
 - Farmer's Delight: Adjust the nutrition and saturation of cake slices. Also applies to eating vanilla cake.
 - Penchant: Assign enchantments to tiers with configurable XP costs and book requirements, count only unique enchantments in chiseled bookshelves towards book requirements, require spending XP at an enchanting table to apply enchantment level-ups earned through use, and progress enchantments on armor and weapons by killing hostile mobs (and on Farmer's Delight knives by killing animals), set flat enchantment level-up cost factors for armor (`#c:armors`) and other items so level-up costs don't depend on item durability, and replace enchanted books added to loot tables by Penchant's loot rework with random enchanted books when their enchantment is disabled for loot by Enchantment Disabler.
 - CliffTree: Remove leftover jigsaw blocks with no template pool from shipwreck structures, which cause log warnings when shipwrecks generate.
+- CliffTree + Serene Seasons: Add CliffTree biomes to Serene Seasons biome tags, so CliffTree rivers, oceans, shores and caves have no seasons, hot biomes use tropical seasons, and the bog changes color less, matching their vanilla counterparts.
 - Enderscape: Add Stun Burst enchanted books to end city chests, with a configurable chance.
 - Chalk: Only add chalk loot to village chests.
 
