@@ -1,0 +1,8 @@
+{
+  "block.minecraft.stonecutter": "Blockcutter",
+  "container.stonecutter": "Blockcutter",
+  "stat.minecraft.interact_with_stonecutter": "Interactions with Blockcutter",
+  "subtitles.ui.stonecutter.take_result": "Blockcutter used",
+  "block.minecraft.chain": "Iron Chain",
+  "block.minecraft.lantern": "Iron Lantern"
+}

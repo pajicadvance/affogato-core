@@ -1,6 +1,1 @@
-- Added `modIntegration.penchantProgressCostFactor` and `modIntegration.penchantArmorProgressCostFactor` (32 and 64 in the Affogato preset), which set Penchant's enchantment progress cost factor to a flat value for every item with durability or enchantability, using the armor factor for items in `#c:armors`, so an enchantment has the same level-up costs on every item instead of scaling with the item's durability.
-- Added `modIntegration.chalkVillageLootOnly` (enabled in the Affogato preset), which makes Chalk add its loot only to village chests, removing chalks and chalk boxes from abandoned mineshafts, desert pyramids, dungeons and the spawn bonus chest.
-- Affogato Language Overrides: Updated Item Descriptions texts that conflict with the modpack's changes and added descriptions for modded items that had none.
-- Removed `modIntegration.mastercutterAdvancementRemoval`.
-- Shader presets are now created on existing installs when new preset files are added, without overwriting existing presets.
-- Added `delightMapLightFalloffFix` to the client config (enabled in the modpack), which restores vanilla block light falloff and brightness setting behavior with the Delight-map resource pack.
+- Fixed Affogato Language Overrides entries being overridden by other mods regardless of pack order.

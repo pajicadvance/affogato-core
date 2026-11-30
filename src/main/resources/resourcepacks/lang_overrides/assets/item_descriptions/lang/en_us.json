@@ -1,0 +1,15 @@
+{
+  "lore.minecraft.lantern": "A block that emits more light than a torch. It can be hung from the ceiling, hung on a wall, or placed on the ground.",
+  "lore.minecraft.soul_lantern": "A block that provides a dim, blue light. It can be hung from the ceiling, hung on a wall, or placed on the ground.",
+  "tag.minecraft.lanterns.description": "A block that emits more light than a torch. It can be hung from the ceiling, hung on a wall, or placed on the ground.",
+  "tag.c.lantern.description": "A block that provides a light source. It can be hung from the ceiling, hung on a wall, or placed on the ground.",
+  "lore.minecraft.stonecutter": "A workstation used to craft building blocks. The job site of Masons.",
+  "entity.minecraft.villager.mason.description": "A passive mob found in Villages that trades in various stone blocks. Restocks at a Blockcutter.",
+  "lore.minecraft.compass": "An item that points to the world spawn point. Can be attached to a lodestone to point to it instead.",
+  "lore.minecraft.enchanted_book": "A book that unlocks its enchantment in nearby Enchanting Tables when placed in a Chiseled Bookshelf.",
+  "lore.minecraft.chiseled_bookshelf": "A block that can store books inside. Enchanted books placed inside unlock their enchantments in nearby Enchanting Tables.",
+  "lore.minecraft.golden_carrot": "A gilded vegetable that can be used to breed Horses, Donkeys, and Rabbits.",
+  "lore.minecraft.experience_bottle": "An item that drops Experience Orbs when thrown. It's a common find.",
+  "lore.minecraft.flint": "An item that can be used to craft Flint tools, Arrows, or Flint and Steel. Drops when breaking Gravel.",
+  "enchantment.minecraft.riptide.description": "An enchantment that allows a Trident to launch you when standing in water."
+}
