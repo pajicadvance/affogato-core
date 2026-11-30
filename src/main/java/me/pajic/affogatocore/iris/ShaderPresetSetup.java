@@ -72,12 +72,15 @@ public class ShaderPresetSetup {
             }
             // scan shader directory for shader files and compare hashes
             File targetShader = null;
+            File matchedShader = null;
+            boolean onlyMissing = false;
             try (Stream<Path> fileStream = Files.walk(SHADER_DIR, 1)) {
                 Set<File> files = fileStream.map(Path::toFile).collect(Collectors.toUnmodifiableSet());
                 for (File shader : files) {
                     String target = AffogatoCoreClient.CONFIG.targetShaderString.get();
                     String name = shader.getName();
                     if (!target.isBlank() && name.contains(target) && !name.endsWith(".txt")) {
+                        matchedShader = shader;
                         List<ObjectObjectImmutablePair<String, String>> hash = new ArrayList<>();
                         if (shader.isDirectory()) {
                             try (Stream<Path> fileStream1 = Files.walk(shader.toPath())) {
@@ -108,11 +111,18 @@ public class ShaderPresetSetup {
             } catch (IOException | NoSuchAlgorithmException e) {
                 AffogatoCoreClient.LOGGER.error("Failed to create shader presets", e);
             }
+            if (targetShader == null && matchedShader != null && presets.stream().anyMatch(preset ->
+                    !SHADER_DIR.resolve("Affogato_" + preset + ".zip.txt").toFile().exists()
+            )) {
+                targetShader = matchedShader;
+                onlyMissing = true;
+            }
             // if no existing presets are found or hashes don't match, update shader presets
             if (!savedHash.isEmpty() && targetShader != null) {
                 AffogatoCoreClient.LOGGER.info("Updating shader presets");
                 for (int i = 0; i < presets.size(); i++) {
                     String preset = presets.get(i);
+                    if (onlyMissing && SHADER_DIR.resolve("Affogato_" + preset + ".zip.txt").toFile().exists()) continue;
                     File shaderCopy = SHADER_DIR.resolve("Affogato_" + preset + ".zip").toFile();
                     try {
                         if (shaderCopy.exists() && shaderCopy.isDirectory()) FileUtils.deleteDirectory(shaderCopy);

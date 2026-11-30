@@ -196,12 +196,14 @@ public enum Preset {
                 config.modIntegration.penchantTierBookRequirements.validateAndSet(List.of(0, 3, 10, 16, 24));
                 config.modIntegration.penchantEnchantmentTiers.validateAndSet(affogatoPenchantTiers());
                 config.modIntegration.penchantProgressOnHostileKill.validateAndSet(true);
+                config.modIntegration.penchantProgressCostFactor.validateAndSet(32);
+                config.modIntegration.penchantArmorProgressCostFactor.validateAndSet(64);
                 config.modIntegration.penchantReplaceDisabledLootBooks.validateAndSet(true);
                 config.modIntegration.clifftreeShipwreckJigsawFix.validateAndSet(true);
                 config.modIntegration.enderscapeStunBurstInEndCities.validateAndSet(true);
                 config.modIntegration.enderscapeStunBurstChance.validateAndSet(0.05);
                 config.modIntegration.coffinActivationRange.validateAndSet(8);
-                config.modIntegration.mastercutterAdvancementRemoval.validateAndSet(true);
+                config.modIntegration.chalkVillageLootOnly.validateAndSet(true);
 
                 // Item stats
                 config.itemStats.validateAndSet(affogatoItemStats());
@@ -305,12 +307,14 @@ public enum Preset {
                 config.modIntegration.penchantTierBookRequirements.validateAndSet(List.of());
                 config.modIntegration.penchantEnchantmentTiers.validateAndSet(Map.of());
                 config.modIntegration.penchantProgressOnHostileKill.validateAndSet(false);
+                config.modIntegration.penchantProgressCostFactor.validateAndSet(0);
+                config.modIntegration.penchantArmorProgressCostFactor.validateAndSet(0);
                 config.modIntegration.penchantReplaceDisabledLootBooks.validateAndSet(false);
                 config.modIntegration.clifftreeShipwreckJigsawFix.validateAndSet(false);
                 config.modIntegration.enderscapeStunBurstInEndCities.validateAndSet(false);
                 config.modIntegration.enderscapeStunBurstChance.validateAndSet(0.05);
                 config.modIntegration.coffinActivationRange.validateAndSet(48);
-                config.modIntegration.mastercutterAdvancementRemoval.validateAndSet(false);
+                config.modIntegration.chalkVillageLootOnly.validateAndSet(false);
 
                 // Item stats
                 config.itemStats.validateAndSet(List.of());

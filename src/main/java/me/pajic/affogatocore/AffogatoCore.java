@@ -4,6 +4,7 @@ import me.fzzyhmstrs.fzzy_config.api.ConfigApiJava;
 import me.pajic.affogatocore.config.ModConfig;
 import me.pajic.affogatocore.config.Preset;
 import me.pajic.affogatocore.pack.ModDataPacks;
+import me.pajic.affogatocore.integration.PenchantCostFactors;
 import me.pajic.affogatocore.integration.PenchantProgressEvents;
 import me.pajic.affogatocore.item.ItemStatModifications;
 import me.pajic.affogatocore.item.ModItems;
@@ -29,8 +30,11 @@ public class AffogatoCore implements ModInitializer {
         MixsonInitializer.init();
         ModItems.init();
         ModDataPacks.init();
-        if (CompatFlags.PENCHANT_LOADED) PenchantProgressEvents.init();
         ItemStatModifications.init();
+        if (CompatFlags.PENCHANT_LOADED) {
+            PenchantProgressEvents.init();
+            PenchantCostFactors.init();
+        }
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, id("example_crafting"), ExampleCraftingRecipe.SERIALIZER);
         if (Preset.detect(CONFIG)) CONFIG.save();
         CONFIG.preset.listenToEntry(presetEntry -> Preset.apply(presetEntry.get()));

@@ -65,14 +65,5 @@ public class AdvancementEvents {
                                 .addProperty("recipes", "affogatocore:cake");
                 }
         );
-        MixsonHelper.registerMultiJson(
-                "Remove Mastercutter advancements",
-                index -> index.id().toString().startsWith("global:advancement/"),
-                context -> {
-                    if (AffogatoCore.CONFIG.modIntegration.mastercutterAdvancementRemoval.get()) {
-                        context.markForDeletion(true);
-                    }
-                }
-        );
     }
 }

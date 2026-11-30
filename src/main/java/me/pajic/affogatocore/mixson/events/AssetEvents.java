@@ -36,6 +36,23 @@ public class AssetEvents {
                 }
         );
         MixsonHelper.registerMultiText(
+                "Delight-map block light falloff fix",
+                MixsonHelper.FRAGMENT_SHADER,
+                index -> index.id().toString().equals("minecraft:shaders/core/lightmap"),
+                context -> {
+                    if (!AffogatoCoreClient.CONFIG.delightMapLightFalloffFix.get()) return;
+                    String file = context.getFile();
+                    if (!file.contains("eg_delight_map")) return;
+                    Matcher cutoff = DELIGHT_MAP_BLOCK_CUTOFF.matcher(file);
+                    if (cutoff.find()) file = cutoff.replaceFirst(Matcher.quoteReplacement(DELIGHT_MAP_BLOCK_CUTOFF_REPLACEMENT));
+                    else AffogatoCoreClient.LOGGER.warn("Couldn't find the Delight-map block light cutoff, skipping");
+                    Matcher brightness = DELIGHT_MAP_BRIGHTNESS.matcher(file);
+                    if (brightness.find()) file = brightness.replaceFirst(Matcher.quoteReplacement(DELIGHT_MAP_BRIGHTNESS_REPLACEMENT));
+                    else AffogatoCoreClient.LOGGER.warn("Couldn't find the Delight-map brightness adjustment, skipping");
+                    context.setFile(file);
+                }
+        );
+        MixsonHelper.registerMultiText(
                 "Delight-map color rounding fix",
                 MixsonHelper.SHADER_INCLUDE,
                 index -> index.id().toString().equals("eg_delight_map:shaders/include/util"),
@@ -50,6 +67,27 @@ public class AssetEvents {
             "vec3 getAdjustedBlockLightColour\\(float level\\) \\{.*?\\n}",
             Pattern.DOTALL
     );
+
+    private static final Pattern DELIGHT_MAP_BLOCK_CUTOFF = Pattern.compile(
+            "float clamped = clamp\\(curvedLevel - 0\\.05, 0, 1\\);"
+    );
+
+    private static final String DELIGHT_MAP_BLOCK_CUTOFF_REPLACEMENT =
+            "float clamped = clamp((curvedLevel - 0.0106383) / 0.9893617, 0, 1);";
+
+    private static final Pattern DELIGHT_MAP_BRIGHTNESS = Pattern.compile(
+            "\\} else \\{\\s*color \\+= \\(getBrightnessFactor\\(\\) - 0\\.2\\) / 4\\.0;\\s*}"
+    );
+
+    private static final String DELIGHT_MAP_BRIGHTNESS_REPLACEMENT = """
+            } else {
+                    color = clamp(color, 0.0, 1.0);
+                    float maxComponent = max(max(color.x, color.y), color.z);
+                    float maxInverted = 1.0 - maxComponent;
+                    float maxScaled = 1.0 - maxInverted * maxInverted * maxInverted * maxInverted;
+                    vec3 notGammaColour = maxComponent > 0.0 ? color * (maxScaled / maxComponent) : color;
+                    color = mix(color, notGammaColour, clamp(getBrightnessFactor(), 0.0, 1.0));
+                }""";
 
     private static final String DELIGHT_MAP_BLOCK_LIGHT_REPLACEMENT = """
             vec3 getAdjustedBlockLightColour(float level) {

@@ -174,12 +174,14 @@ public class ModConfig extends Config {
                 .valueHandler(new ValidatedInt(1, Integer.MAX_VALUE, 1))
                 .build();
         public ValidatedBoolean penchantProgressOnHostileKill = new ValidatedBoolean(false);
+        public ValidatedInt penchantProgressCostFactor = new ValidatedInt(0, Integer.MAX_VALUE, 0);
+        public ValidatedInt penchantArmorProgressCostFactor = new ValidatedInt(0, Integer.MAX_VALUE, 0);
         public ValidatedBoolean penchantReplaceDisabledLootBooks = new ValidatedBoolean(false);
         public ValidatedBoolean clifftreeShipwreckJigsawFix = new ValidatedBoolean(false);
         public ValidatedBoolean enderscapeStunBurstInEndCities = new ValidatedBoolean(false);
         public ValidatedDouble enderscapeStunBurstChance = new ValidatedDouble(0.05, 1, 0);
         public ValidatedInt coffinActivationRange = new ValidatedInt(48, 48, 1);
-        public ValidatedBoolean mastercutterAdvancementRemoval = new ValidatedBoolean(false);
+        public ValidatedBoolean chalkVillageLootOnly = new ValidatedBoolean(false);
     }
 
     public static class Debug extends ConfigSection {
