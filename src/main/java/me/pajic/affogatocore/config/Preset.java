@@ -225,7 +225,7 @@ public enum Preset {
                 config.misc.noVillagerRerolling.validateAndSet(true);
                 config.misc.suppressWorldgenReadWarning.validateAndSet(true);
                 config.misc.guidanceAdvancements.validateAndSet(true);
-                config.misc.oldMinecartsUpdateEveryTick.validateAndSet(true);
+                config.misc.smoothOldMinecarts.validateAndSet(true);
             }
             case DISABLE_ALL -> {
                 // Packs
@@ -337,7 +337,7 @@ public enum Preset {
                 config.misc.noVillagerRerolling.validateAndSet(false);
                 config.misc.suppressWorldgenReadWarning.validateAndSet(false);
                 config.misc.guidanceAdvancements.validateAndSet(false);
-                config.misc.oldMinecartsUpdateEveryTick.validateAndSet(false);
+                config.misc.smoothOldMinecarts.validateAndSet(false);
             }
         }
     }

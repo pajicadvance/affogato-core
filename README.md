@@ -34,7 +34,7 @@ Features:
 - Allow andesite, granite, diorite and tuff in recipes that use cobblestone variants for stone tools and crafting.
 - Prevent rerolling villager professions by breaking their workstation.
 - Suppress the log warning about world generation reading outside its write zone.
-- Send position updates every tick for minecarts using the old movement behavior, so they move as smoothly as minecarts using the experimental movement behavior.
+- Restore client interpolation for minecarts using the old movement behavior while the experimental minecart movement is enabled (as with Audaki Cart Engine), which otherwise makes them snap between position updates.
 - Night Vision Nuke: Makes night vision unobtainable in survival by removing its brewing recipes, replacing it with invisibility in loot and suspicious stew, and removing it from advancement requirements.
 - Hard Difficulty Default: Difficulty on create world screen defaults to Hard and freshly created servers default to Hard in server.properties.
 - Guidance Advancements: Adds advancements and rewrites vanilla advancement descriptions to explain gameplay changes made by other features and supported mods. Each one is only added when the feature or mod it describes is enabled.
