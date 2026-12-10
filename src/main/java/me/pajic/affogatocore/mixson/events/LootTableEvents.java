@@ -7,11 +7,8 @@ import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
 import me.pajic.affogatocore.AffogatoCore;
 import me.pajic.affogatocore.CompatFlags;
-import me.pajic.affogatocore.integration.EnchantmentDisablerCompat;
 import me.pajic.affogatocore.mixson.MixsonHelper;
-import net.minecraft.resources.Identifier;
 import net.ramixin.mixson.Mixson;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -244,32 +241,6 @@ public class LootTableEvents {
                 "minecraft:tags/enchantment/non_treasure",
                 context -> removeFromTag(context.getFile(), AffogatoCore.CONFIG.loot.randomLootExcludedEnchantments.get())
         );
-        MixsonHelper.registerMultiJson(
-                "Replace disabled enchanted books in Penchant loot modifications with random enchanted books",
-                index -> index.id().getNamespace().equals("penchant") && index.id().getPath().startsWith("penchant/loot_modification/"),
-                context -> {
-                    if (
-                            !CompatFlags.PENCHANT_LOADED ||
-                            !CompatFlags.ENCHANTMENT_DISABLER_LOADED ||
-                            !AffogatoCore.CONFIG.modIntegration.penchantReplaceDisabledLootBooks.get()
-                    ) return;
-                    JsonArray pools = context.getFile().getAsJsonObject().getAsJsonArray("pools");
-                    if (pools == null) return;
-                    for (JsonElement pool : pools) {
-                        JsonArray entries = pool.getAsJsonObject().getAsJsonArray("entries");
-                        if (entries == null) continue;
-                        for (JsonElement element : entries) {
-                            JsonObject entry = element.getAsJsonObject();
-                            if (!entry.has("name") || !entry.get("name").getAsString().equals("minecraft:book")) continue;
-                            if (!hasOnlyDisabledEnchantments(entry.get("modifier"))) continue;
-                            JsonObject modifier = new JsonObject();
-                            modifier.addProperty("type", "minecraft:enchant_randomly");
-                            modifier.addProperty("options", "#minecraft:on_random_loot");
-                            entry.add("modifier", modifier);
-                        }
-                    }
-                }
-        );
     }
 
     private static void removeFromTag(JsonElement file, List<? extends String> removed) {
@@ -285,24 +256,5 @@ public class LootTableEvents {
             entry.addProperty("required", false);
             if (!remove.contains(entry)) remove.add(entry);
         }
-    }
-
-    private static boolean hasOnlyDisabledEnchantments(@Nullable JsonElement modifier) {
-        if (modifier == null) return false;
-        List<JsonObject> functions = new ArrayList<>();
-        if (modifier.isJsonArray()) modifier.getAsJsonArray().forEach(e -> functions.add(e.getAsJsonObject()));
-        else functions.add(modifier.getAsJsonObject());
-        boolean found = false;
-        for (JsonObject function : functions) {
-            if (!function.has("type") || !function.get("type").getAsString().equals("minecraft:set_enchantments")) continue;
-            JsonObject enchantments = function.getAsJsonObject("enchantments");
-            if (enchantments == null) continue;
-            for (String id : enchantments.keySet()) {
-                Identifier identifier = Identifier.tryParse(id);
-                if (identifier == null || !EnchantmentDisablerCompat.isDisabledInLoot(identifier)) return false;
-                found = true;
-            }
-        }
-        return found;
     }
 }

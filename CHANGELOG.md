@@ -1,1 +1,1 @@
-- Replaced `oldMinecartsUpdateEveryTick` with `smoothOldMinecarts`, which restores vanilla client interpolation for minecarts using the old movement behavior while the experimental minecart movement is enabled (as with Audaki Cart Engine). Previously these minecarts had no client interpolation and snapped between position updates. Position updates are no longer sent every tick.
+- Removed all Penchant related features (they're now in Simple Smithing Overhaul).

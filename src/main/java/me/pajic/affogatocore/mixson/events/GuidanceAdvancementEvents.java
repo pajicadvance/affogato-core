@@ -6,6 +6,7 @@ import me.pajic.affogatocore.AffogatoCore;
 import me.pajic.affogatocore.CompatFlags;
 import me.pajic.affogatocore.config.ModConfig;
 import me.pajic.affogatocore.mixson.MixsonHelper;
+import me.pajic.affogatocore.integration.SSOCompat;
 
 import java.util.List;
 import java.util.function.BooleanSupplier;
@@ -74,7 +75,7 @@ public class GuidanceAdvancementEvents {
         editDescription(
                 "minecraft:advancement/story/enchant_item",
                 () -> "enchant_item",
-                () -> CompatFlags.PENCHANT_LOADED && config().modIntegration.penchantPaidLevelUps.get()
+                () -> CompatFlags.PENCHANT_LOADED && CompatFlags.SIMPLE_SMITHING_OVERHAUL_LOADED && SSOCompat.penchantLevelUpsRequireXp()
         );
         editDescription(
                 "minecraft:advancement/nether/obtain_ancient_debris",
