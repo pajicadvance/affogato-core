@@ -10,24 +10,13 @@ import org.spongepowered.asm.mixin.injection.At;
 public class BlocksMixin {
 
     @ModifyExpressionValue(
-            method = "lambda$static$71",
+            method = "lambda$static$72",
             at = @At(
                     value = "CONSTANT",
                     args = "intValue=14"
             )
     )
     private static int setTorchLightLevel(int original) {
-        return AffogatoCore.CONFIG.misc.torchLightLevel.get();
-    }
-
-    @ModifyExpressionValue(
-            method = "lambda$static$73",
-            at = @At(
-                    value = "CONSTANT",
-                    args = "intValue=14"
-            )
-    )
-    private static int setWallTorchLightLevel(int original) {
         return AffogatoCore.CONFIG.misc.torchLightLevel.get();
     }
 
@@ -39,17 +28,6 @@ public class BlocksMixin {
             )
     )
     private static int setCopperTorchLightLevel(int original) {
-        return AffogatoCore.CONFIG.misc.copperTorchLightLevel.get();
-    }
-
-    @ModifyExpressionValue(
-            method = "lambda$static$154",
-            at = @At(
-                    value = "CONSTANT",
-                    args = "intValue=14"
-            )
-    )
-    private static int setCopperWallTorchLightLevel(int original) {
         return AffogatoCore.CONFIG.misc.copperTorchLightLevel.get();
     }
 

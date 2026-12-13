@@ -90,7 +90,7 @@ public class CauldronInsertingCategory implements IRecipeCategory<InsertingRecip
 
     @Override
     public void createRecipeExtras(@NotNull IRecipeExtrasBuilder builder, @NotNull InsertingRecipe recipe, @NotNull IFocusGroup focuses) {
-        builder.addRecipeArrow().setPosition(45, 2);
+        builder.addRecipeArrowWidget().setPosition(45, 2);
         int amount = recipe.getAmount();
         builder.addText(Component.translatable("jei.affogatocore.cauldron_inserting.amount", (amount > 0 ? "+" : "") + amount), getWidth(), 12)
                 .setPosition(0, 26)

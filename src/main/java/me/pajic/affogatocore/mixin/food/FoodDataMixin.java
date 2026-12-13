@@ -13,7 +13,7 @@ public class FoodDataMixin {
             method = "tick",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/server/level/ServerPlayer;isHurt()Z",
+                    target = "Lnet/minecraft/server/level/ServerPlayer;canHealNaturally()Z",
                     ordinal = 0
             )
     )

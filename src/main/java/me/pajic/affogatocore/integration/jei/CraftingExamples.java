@@ -50,7 +50,6 @@ public class CraftingExamples {
         if (level == null) return List.of();
         CraftingExamples examples = new CraftingExamples(level);
         examples.safely("rename_item", examples::renameItem);
-        examples.safely("sherd_copy", examples::sherdCopy);
         examples.safely("mirror_dying", examples::mirrorDying);
         examples.safely("tool_fueling", examples::toolFueling);
         examples.safely("food_serving", examples::foodServing);
@@ -70,14 +69,6 @@ public class CraftingExamples {
             ItemStack nameTag = new ItemStack(Items.NAME_TAG);
             nameTag.set(DataComponents.CUSTOM_NAME, Component.translatable("item.minecraft.name_tag"));
             add("rename_item", recipe, List.of(nameTag, new ItemStack(Items.IRON_SWORD)));
-        });
-    }
-
-    private void sherdCopy() {
-        recipe("trailiertales:crafting_sherd_copy", "{\"material\": \"minecraft:bricks\", \"sherd\": \"#minecraft:decorated_pot_sherds\"}").ifPresent(recipe -> {
-            for (Item sherd : tagItems("minecraft:decorated_pot_sherds")) {
-                add("sherd_copy/" + BuiltInRegistries.ITEM.getKey(sherd).getPath(), recipe, List.of(new ItemStack(Items.BRICKS), new ItemStack(sherd)));
-            }
         });
     }
 

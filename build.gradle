@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.18-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
     id 'me.modmuss50.mod-publish-plugin' version '2.2.1'
 }
 
@@ -42,18 +42,15 @@ dependencies {
 
     implementation("com.terraformersmc:modmenu:${project.modmenu}")
     implementation("me.fzzyhmstrs:fzzy_config:${project.fzzy_config}")
+    compileOnly("net.peanuuutz.tomlkt:tomlkt-jvm:0.3.7")
     compileOnlyApi("net.caffeinemc:sodium-fabric-api:${project.sodium}")
     runtimeOnly("net.caffeinemc:sodium-fabric:${project.sodium}")
     compileOnly("maven.modrinth:iris:${project.iris}")
     compileOnly("maven.modrinth:farmers-delight-refabricated:${project.fdrf}")
-    compileOnly(files("../simple-smithing-overhaul/versions/26.3-fabric/build/libs/simple_smithing_overhaul-fabric-${project.simple_smithing_overhaul}+26.3.jar"))
+    compileOnly(files("../simple-smithing-overhaul/versions/26.4-fabric/build/libs/simple_smithing_overhaul-fabric-${project.simple_smithing_overhaul}+26.4.jar"))
     compileOnly("maven.modrinth:appleskin:${project.appleskin}")
-    compileOnly("maven.modrinth:universal_ores:${project.universal_ores}")
-    compileOnly("maven.modrinth:trailier-tales:${project.trailier_tales}")
-    compileOnly("maven.modrinth:embers-and-icicles:${project.embers_and_icicles}")
     compileOnly("maven.modrinth:jei:${project.jei}")
     compileOnly("maven.modrinth:toil-and-trouble:${project.toil_and_trouble}")
-    compileOnly("maven.modrinth:variants-and-ventures:${project.variants_and_ventures}")
 }
 
 processResources {
@@ -104,7 +101,7 @@ publishMods {
     modrinth {
         projectId = "Q8yzjHI3"
         accessToken = providers.environmentVariable("MR_KEY")
-        minecraftVersions.add("26.3")
+        minecraftVersions.add("26.4")
         environment = CLIENT_AND_SERVER
         requires("fabric-api", "fzzy-config", "mixson")
         optional("modmenu")

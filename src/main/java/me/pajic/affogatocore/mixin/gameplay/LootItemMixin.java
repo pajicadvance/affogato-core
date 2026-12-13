@@ -29,14 +29,16 @@ public abstract class LootItemMixin {
         Registry<Item> registry = context.getLevel().registryAccess().lookupOrThrow(Registries.ITEM);
         Identifier stackItemId = registry.getKey(((ItemStack) value).getItem());
         if (stackItemId != null) {
-            LootEntryReplacement replacement = AffogatoCore.CONFIG.loot.lootEntryReplacements.get().get(stackItemId.toString());
-            if (replacement != null) {
+            String stackItemIdString = stackItemId.toString();
+            for (LootEntryReplacement replacement : AffogatoCore.CONFIG.loot.lootEntryReplacements.get()) {
+                if (!replacement.originalItem.get().equals(stackItemIdString)) continue;
                 Item replacementItem = registry.getValue(Identifier.parse(replacement.replacementItem.get()));
                 if (replacementItem != null) {
                     ItemStack replacementStack = new ItemStack(replacementItem);
                     replacementStack.setCount(replacement.replacementCount.get());
                     return (T) replacementStack;
                 }
+                break;
             }
         }
         return value;

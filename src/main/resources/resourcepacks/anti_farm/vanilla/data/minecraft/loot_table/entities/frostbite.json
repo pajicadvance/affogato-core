@@ -52,11 +52,11 @@
               "enchantment": "minecraft:looting"
             }
           ],
-          "name": "embers_and_icicles:ice_ball"
+          "name": "minecraft:ice_ball"
         }
       ],
       "rolls": 1
     }
   ],
-  "random_sequence": "embers_and_icicles:entities/frostbite"
+  "random_sequence": "minecraft:entities/frostbite"
 }

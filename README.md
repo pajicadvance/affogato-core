@@ -15,8 +15,9 @@ Features:
 - Make curse enchanted books obtainable only from desert pyramid chests, with a configurable chance.
 - Allow resetting trial vaults by inserting an emerald block.
 - Modify generation rules for ancient debris: vein sizes, minimum amount, air exposure and height limit.
-- Remove all XP rewards from smelting and blasting recipes, while allowing and specifying the XP reward for recipes which match the specified input or output item.
-- Adjust the amount of XP dropped from mining ore. Works with Universal Ores.
+- Remove all XP rewards from cooking recipes.
+- Specify the XP reward for smelting and blasting recipes which match the specified input or output item. These take priority over removing XP rewards from cooking recipes.
+- Adjust the amount of XP dropped from mining ore or any other block that drops XP.
 - Prevent XP drops from all mobs, fishing, trading, and Ender Dragon kills after the first.
 - Adjust follow range for blazes, illusioners, pillagers, ravagers and zombies, and the range in which zombies alert other zombies.
 - Adjust the delay between drowned trident throws and between enderman attacks.
@@ -35,6 +36,7 @@ Features:
 - Prevent rerolling villager professions by breaking their workstation.
 - Suppress the log warning about world generation reading outside its write zone.
 - Restore client interpolation for minecarts using the old movement behavior while the experimental minecart movement is enabled (as with Audaki Cart Engine), which otherwise makes them snap between position updates.
+- Right-click crop harvest, supports Farmer's Delight crops.
 - Night Vision Nuke: Makes night vision unobtainable in survival by removing its brewing recipes, replacing it with invisibility in loot and suspicious stew, and removing it from advancement requirements.
 - Hard Difficulty Default: Difficulty on create world screen defaults to Hard and freshly created servers default to Hard in server.properties.
 - Guidance Advancements: Adds advancements and rewrites vanilla advancement descriptions to explain gameplay changes made by other features and supported mods. Each one is only added when the feature or mod it describes is enabled.
@@ -45,12 +47,13 @@ Mod integration:
 - CliffTree + Serene Seasons: Add CliffTree biomes to Serene Seasons biome tags, so CliffTree rivers, oceans, shores and caves have no seasons, hot biomes use tropical seasons, and the bog changes color less, matching their vanilla counterparts.
 - Enderscape: Add Stun Burst enchanted books to end city chests, with a configurable chance.
 - Chalk: Only add chalk loot to village chests.
+- Dungeons and Taverns + Penchant: Add Dungeons and Taverns enchantments to the Penchant unique enchantments tag.
 
 Client features:
 - Shader presets: If Iris is installed and shader preset files are provided, creates shader presets that can be switched from the Sodium video settings.
 - Disable LambdaBetterGrass layers.
 - Remove splash texts added by mods.
-- JEI: Show example recipes for special crafting recipes from Reliable Nametags, Trailier Tales, Enderscape and Farmer's Delight, and a cauldron filling category for Toil and Trouble.
+- JEI: Show example recipes for special crafting recipes from Reliable Nametags, Enderscape and Farmer's Delight, and a cauldron filling category for Toil and Trouble.
 - Suppress the log warning about the Vulkan swapchain being out of date.
 - Fix abrupt block light color changes between biomes with the Delight-map resource pack, and make its block light color follow biome block light tints.
 - Restore the vanilla block light falloff and brightness setting behavior with the Delight-map resource pack, so light sources reach as far as in vanilla.
@@ -71,7 +74,7 @@ Packs (toggleable via config):
     - Gives wither skeletons golden swords instead of stone swords.
     - Increases jungle sapling drop chance from jungle leaves.
 - Affogato Anti-Farm Package:
-    - Removes mob drops which most resource farms rely on. Also covers Variants & Ventures, Embers and Icicles, Deeper Delvings and Trailier Tales mobs.
+    - Removes mob drops which most resource farms rely on. Also covers Deeper Delvings mobs.
     - Increases mob loot drop chances and quantities across the board.
     - Reduces the amount of iron and gold required in recipes using them.
     - Increases the amount of quartz dropped from quartz ore.

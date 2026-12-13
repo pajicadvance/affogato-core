@@ -6,8 +6,10 @@ import com.google.gson.JsonPrimitive;
 import me.pajic.affogatocore.AffogatoCore;
 import me.pajic.affogatocore.CompatFlags;
 import me.pajic.affogatocore.mixson.MixsonHelper;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class RecipeEvents {
@@ -27,35 +29,36 @@ public class RecipeEvents {
             "minecraft:recipe/wooden_spear"
     );
 
+    private static final Set<String> COOKING_TYPES = Set.of(
+            "minecraft:campfire_cooking",
+            "minecraft:smoking"
+    );
+
+    private static @Nullable Double swappedXp(JsonObject file) {
+        Map<String, ? extends Double> byResult = AffogatoCore.CONFIG.experience.recipeXpSwapByResult.get();
+        String resultItem = file.getAsJsonObject("result").getAsJsonPrimitive("id").getAsString();
+        if (byResult.containsKey(resultItem)) return byResult.get(resultItem);
+        JsonElement input = file.get("ingredient");
+        if (input == null || input.isJsonArray()) return null;
+        return AffogatoCore.CONFIG.experience.recipeXpSwapByInput.get().get(input.getAsString());
+    }
+
     public static void register() {
         MixsonHelper.registerMultiJson(
                 "Modify smelting and blasting recipe XP rewards",
                 index -> index.id().getPath().startsWith("recipe/") && !index.id().getNamespace().equals("emi"),
                 context -> {
                     JsonObject file = context.getFile().getAsJsonObject();
-                    if (file.has("type")) {
-                        String type = file.getAsJsonPrimitive("type").getAsString();
-                        boolean xpSwapEnabled = !AffogatoCore.CONFIG.experience.recipeXpSwapByResult.get().isEmpty() ||
-                                !AffogatoCore.CONFIG.experience.recipeXpSwapByInput.get().isEmpty();
-                        if (xpSwapEnabled && file.has("experience")) {
-                            if (type.equals("minecraft:campfire_cooking") || type.equals("minecraft:smoking") || type.equals("simplekiln:kiln_smelting"))
-                                file.remove("experience");
-                            if (type.equals("minecraft:smelting") || type.equals("minecraft:blasting")) {
-                                String resultItem = file.getAsJsonObject("result").getAsJsonPrimitive("id").getAsString();
-                                if (AffogatoCore.CONFIG.experience.recipeXpSwapByResult.get().containsKey(resultItem))
-                                    file.addProperty("experience", AffogatoCore.CONFIG.experience.recipeXpSwapByResult.get().get(resultItem));
-                                else {
-                                    JsonElement inputItems = file.get("ingredient");
-                                    if (!inputItems.isJsonArray()) {
-                                        String inputItem = inputItems.getAsString();
-                                        if (AffogatoCore.CONFIG.experience.recipeXpSwapByInput.get().containsKey(inputItem))
-                                            file.addProperty("experience", AffogatoCore.CONFIG.experience.recipeXpSwapByInput.get().get(inputItem));
-                                        else file.remove("experience");
-                                    } else file.remove("experience");
-                                }
-                            }
+                    if (!file.has("type")) return;
+                    String type = file.getAsJsonPrimitive("type").getAsString();
+                    if (type.equals("minecraft:smelting") || type.equals("minecraft:blasting")) {
+                        Double swappedXp = swappedXp(file);
+                        if (swappedXp != null) {
+                            file.addProperty("experience", swappedXp);
+                            return;
                         }
-                    }
+                    } else if (!COOKING_TYPES.contains(type)) return;
+                    if (AffogatoCore.CONFIG.experience.noCookingRecipeXp.get()) file.remove("experience");
                 }
         );
         EARLY_GAME_DISABLED_TOOLS.forEach(s -> MixsonHelper.registerSingleJson(

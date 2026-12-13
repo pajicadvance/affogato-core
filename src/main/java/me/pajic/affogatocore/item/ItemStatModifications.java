@@ -30,7 +30,7 @@ public class ItemStatModifications {
 
     public static void init() {
         DefaultItemComponentEvents.MODIFY.register(context -> {
-            List<ItemStatModification> modifications = List.copyOf(AffogatoCore.CONFIG.itemStats);
+            List<ItemStatModification> modifications = List.copyOf(AffogatoCore.CONFIG.itemStats.get());
             if (modifications.isEmpty()) return;
             Map<ItemStatModification, Set<Item>> targets = new HashMap<>();
             context.modify(_ -> true, (builder, registries, item) -> {

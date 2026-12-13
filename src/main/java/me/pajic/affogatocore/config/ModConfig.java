@@ -4,20 +4,27 @@ import me.fzzyhmstrs.fzzy_config.annotations.Version;
 import me.fzzyhmstrs.fzzy_config.config.Config;
 import me.fzzyhmstrs.fzzy_config.config.ConfigSection;
 import me.fzzyhmstrs.fzzy_config.event.api.ServerUpdateContext;
+import me.fzzyhmstrs.fzzy_config.util.Translatable;
+import me.fzzyhmstrs.fzzy_config.validation.ValidatedField;
 import me.fzzyhmstrs.fzzy_config.validation.collection.ValidatedList;
 import me.fzzyhmstrs.fzzy_config.validation.collection.ValidatedMap;
 import me.fzzyhmstrs.fzzy_config.validation.misc.ValidatedAny;
 import me.fzzyhmstrs.fzzy_config.validation.misc.ValidatedBoolean;
 import me.fzzyhmstrs.fzzy_config.validation.misc.ValidatedEnum;
-import me.fzzyhmstrs.fzzy_config.validation.misc.ValidatedPair;
 import me.fzzyhmstrs.fzzy_config.validation.misc.ValidatedString;
 import me.fzzyhmstrs.fzzy_config.validation.number.ValidatedDouble;
 import me.fzzyhmstrs.fzzy_config.validation.number.ValidatedFloat;
 import me.fzzyhmstrs.fzzy_config.validation.number.ValidatedInt;
 import me.pajic.affogatocore.AffogatoCore;
+import me.pajic.affogatocore.config.widget.ValidatedWideList;
+import me.pajic.affogatocore.util.BlockXpReplacement;
 import me.pajic.affogatocore.util.ItemStatModification;
 import me.pajic.affogatocore.util.LootEntryReplacement;
+import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.List;
+import java.util.function.Function;
 
 @SuppressWarnings({"unchecked", "rawtypes"})
 @Version(version = 1)
@@ -50,9 +57,19 @@ public class ModConfig extends Config {
     public Experience experience = new Experience();
     public Combat combat = new Combat();
     public ModIntegration modIntegration = new ModIntegration();
-    public ValidatedList<ItemStatModification> itemStats = new ValidatedAny<>(new ItemStatModification()).toList();
+    public ValidatedWideList<ItemStatModification> itemStats = wideList(
+            new ValidatedAny<>(new ItemStatModification()),
+            entry -> String.join(", ", entry.items)
+    );
     public Misc misc = new Misc();
     public Debug debug = new Debug();
+
+    private static <T> ValidatedWideList<T> wideList(ValidatedAny<T> field, Function<T, String> title) {
+        return new ValidatedWideList<>(List.of(), ValidatedField.Companion.attachProvider(field, Translatable.Provider.Companion.getWIDGET_TITLE(), (entry, fallback) -> {
+            String text = title.apply(entry);
+            return text.isEmpty() ? fallback : Component.literal(text);
+        }));
+    }
 
     public static class Packs extends ConfigSection {
         public ValidatedBoolean earlyGameExtension = new ValidatedBoolean(false);
@@ -81,10 +98,10 @@ public class ModConfig extends Config {
     }
 
     public static class Loot extends ConfigSection {
-        public ValidatedMap<String, LootEntryReplacement> lootEntryReplacements = (new ValidatedMap.Builder())
-                .keyHandler(new ValidatedString())
-                .valueHandler(new ValidatedAny<>(new LootEntryReplacement()))
-                .build();
+        public ValidatedWideList<LootEntryReplacement> lootEntryReplacements = wideList(
+                new ValidatedAny<>(new LootEntryReplacement()),
+                entry -> entry.originalItem.get().isEmpty() ? "" : entry.originalItem.get() + " → " + entry.replacementCount.get() + "x " + entry.replacementItem.get()
+        );
         public ValidatedMap<String, Double> totemMap = (new ValidatedMap.Builder())
                 .keyHandler(new ValidatedString())
                 .valueHandler(new ValidatedDouble(0.0, 1.0, 0.0))
@@ -115,13 +132,11 @@ public class ModConfig extends Config {
                 .keyHandler(new ValidatedString())
                 .valueHandler(new ValidatedDouble(0))
                 .build();
-        public ValidatedPair<Integer, Integer> coal = new ValidatedInt(0).pairWith(new ValidatedInt(2));
-        public ValidatedPair<Integer, Integer> netherGold = new ValidatedInt(0).pairWith(new ValidatedInt(1));
-        public ValidatedPair<Integer, Integer> lapis = new ValidatedInt(2).pairWith(new ValidatedInt(5));
-        public ValidatedPair<Integer, Integer> diamond = new ValidatedInt(3).pairWith(new ValidatedInt(7));
-        public ValidatedPair<Integer, Integer> emerald = new ValidatedInt(3).pairWith(new ValidatedInt(7));
-        public ValidatedPair<Integer, Integer> redstone = new ValidatedInt(1).pairWith(new ValidatedInt(5));
-        public ValidatedPair<Integer, Integer> quartz = new ValidatedInt(2).pairWith(new ValidatedInt(5));
+        public ValidatedBoolean noCookingRecipeXp = new ValidatedBoolean(false);
+        public ValidatedWideList<BlockXpReplacement> blockXpReplacements = wideList(
+                new ValidatedAny<>(new BlockXpReplacement()),
+                entry -> entry.blocks.isEmpty() ? "" : String.join(", ", entry.blocks) + " (" + entry.minXp.get() + "-" + entry.maxXp.get() + " XP)"
+        );
         public ValidatedBoolean noEnderDragonXpAfterFirst = new ValidatedBoolean(false);
         public ValidatedBoolean noFishingXp = new ValidatedBoolean(false);
         public ValidatedBoolean noMobXpDrops = new ValidatedBoolean(false);
@@ -160,6 +175,7 @@ public class ModConfig extends Config {
         public ValidatedBoolean suppressWorldgenReadWarning = new ValidatedBoolean(false);
         public ValidatedBoolean guidanceAdvancements = new ValidatedBoolean(false);
         public ValidatedBoolean smoothOldMinecarts = new ValidatedBoolean(false);
+        public ValidatedBoolean rightClickHarvest = new ValidatedBoolean(false);
     }
 
     public static class ModIntegration extends ConfigSection {
@@ -169,8 +185,8 @@ public class ModConfig extends Config {
         public ValidatedBoolean clifftreeSereneSeasonsBiomeTags = new ValidatedBoolean(false);
         public ValidatedBoolean enderscapeStunBurstInEndCities = new ValidatedBoolean(false);
         public ValidatedDouble enderscapeStunBurstChance = new ValidatedDouble(0.05, 1, 0);
-        public ValidatedInt coffinActivationRange = new ValidatedInt(48, 48, 1);
         public ValidatedBoolean chalkVillageLootOnly = new ValidatedBoolean(false);
+        public ValidatedBoolean dntPenchantEnchantmentTags = new ValidatedBoolean(false);
     }
 
     public static class Debug extends ConfigSection {

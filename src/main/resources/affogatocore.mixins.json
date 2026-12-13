@@ -45,13 +45,7 @@
     "hunger.TridentItemMixin",
     "integration.appleskin.FoodHelperMixin",
     "integration.chalk.ChalkFabricMixin",
-    "integration.embers_and_icicles.IceCaveBiomeInjectionMixin",
     "integration.farmersdelight.FoodValuesMixin",
-    "integration.iris.BiomesMixin",
-    "integration.iris.StandardMacrosMixin",
-    "integration.trailiertales.CoffinSpawnerMixin",
-    "integration.universal_ores.UniversalOresBlocksMixin",
-    "integration.variantsandventures.VariantsAndVenturesConfigMixin",
     "misc.AbstractMinecartMixin",
     "misc.EntityInterpolationAccessor",
     "misc.HoglinMixin",
@@ -64,12 +58,11 @@
     "trade.WanderingTraderMixin",
     "worldgen.ScatteredOreFeatureMixin",
     "worldgen.WorldGenRegionMixin",
-    "xp.BlocksMixin",
+    "xp.DropExperienceBlockMixin",
     "xp.EnderDragonMixin",
     "xp.FishingHookMixin",
     "xp.LivingEntityMixin",
-    "xp.MerchantOfferMixin",
-    "xp.RedStoneOreBlockMixin"
+    "xp.MerchantOfferMixin"
   ],
   "client": [
     "difficulty.WorldCreationUiStateMixin",

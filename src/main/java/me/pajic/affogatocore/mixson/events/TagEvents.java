@@ -34,11 +34,6 @@ public class TagEvents {
                 context -> {
                     JsonArray values = context.getFile().getAsJsonObject().getAsJsonArray("values");
                     values.remove(new JsonPrimitive("minecraft:copper_ore"));
-                    values.remove(new JsonPrimitive("universal_ores:granite_copper_ore"));
-                    values.remove(new JsonPrimitive("universal_ores:diorite_copper_ore"));
-                    values.remove(new JsonPrimitive("universal_ores:andesite_copper_ore"));
-                    values.remove(new JsonPrimitive("universal_ores:tuff_copper_ore"));
-                    values.remove(new JsonPrimitive("universal_ores:calcite_copper_ore"));
                 }
         );
         if (AffogatoCore.CONFIG.misc.moreStoneTypesInStoneCraftingRecipes.get()) MixsonHelper.registerMultiJson(
@@ -91,6 +86,10 @@ public class TagEvents {
             addOptionalEntries("Add CliffTree biomes to tropical seasons", "sereneseasons:tags/worldgen/biome/tropical_biomes", CLIFFTREE_TROPICAL_BIOMES);
             addOptionalEntries("Add CliffTree biomes to lesser seasonal color change", "sereneseasons:tags/worldgen/biome/lesser_color_change_biomes", CLIFFTREE_LESSER_COLOR_CHANGE_BIOMES);
         }
+        if (CompatFlags.DNT_LOADED && CompatFlags.PENCHANT_LOADED && AffogatoCore.CONFIG.modIntegration.dntPenchantEnchantmentTags.get()) {
+            addOptionalEntries("Add Dungeons and Taverns enchantments to Penchant unique enchantments", "penchant:tags/enchantment/unique", DNT_UNIQUE_ENCHANTMENTS);
+            addOptionalEntries("Add Dungeons and Taverns curses to curse enchantments", "minecraft:tags/enchantment/curse", DNT_CURSE_ENCHANTMENTS);
+        }
     }
 
     private static void addOptionalEntries(String eventName, String target, List<String> entries) {
@@ -136,5 +135,22 @@ public class TagEvents {
 
     private static final List<String> CLIFFTREE_LESSER_COLOR_CHANGE_BIOMES = List.of(
             "clifftree:bog"
+    );
+
+    private static final List<String> DNT_UNIQUE_ENCHANTMENTS = List.of(
+            "nova_structures:aerials_bane",
+            "nova_structures:antidote",
+            "nova_structures:ghasted",
+            "nova_structures:gravity",
+            "nova_structures:hydro_veil",
+            "nova_structures:illagers_bane",
+            "nova_structures:outreach",
+            "nova_structures:spiteful",
+            "nova_structures:swift_soar",
+            "nova_structures:wither_coated"
+    );
+
+    private static final List<String> DNT_CURSE_ENCHANTMENTS = List.of(
+            "nova_structures:conductivity_curse"
     );
 }

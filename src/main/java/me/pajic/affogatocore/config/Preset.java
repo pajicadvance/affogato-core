@@ -1,19 +1,26 @@
 package me.pajic.affogatocore.config;
 
 import me.fzzyhmstrs.fzzy_config.api.ConfigApi;
+import me.fzzyhmstrs.fzzy_config.util.EnumTranslatable;
 import me.fzzyhmstrs.fzzy_config.util.ValidationResult;
-import me.fzzyhmstrs.fzzy_config.validation.misc.ValidatedPair;
 import me.pajic.affogatocore.AffogatoCore;
+import me.pajic.affogatocore.util.BlockXpReplacement;
 import me.pajic.affogatocore.util.LootEntryReplacement;
 import me.pajic.affogatocore.util.ItemStatModification;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-public enum Preset {
+public enum Preset implements EnumTranslatable {
     AFFOGATO, DISABLE_ALL, CUSTOM;
+
+    @Override
+    public @NotNull String prefix() {
+        return "affogatocore.config.preset";
+    }
 
     private static boolean detecting = false;
 
@@ -80,42 +87,42 @@ public enum Preset {
                 config.exhaustionValues.throwWeapon.validateAndSet(0.25F);
 
                 // Loot
-                config.loot.lootEntryReplacements.validateAndSet(orderedMap(
-                        Map.entry("minecraft:diamond_helmet", new LootEntryReplacement("minecraft:diamond", 5)),
-                        Map.entry("minecraft:diamond_chestplate", new LootEntryReplacement("minecraft:diamond", 8)),
-                        Map.entry("minecraft:diamond_leggings", new LootEntryReplacement("minecraft:diamond", 7)),
-                        Map.entry("minecraft:diamond_boots", new LootEntryReplacement("minecraft:diamond", 4)),
-                        Map.entry("minecraft:diamond_pickaxe", new LootEntryReplacement("minecraft:diamond", 3)),
-                        Map.entry("minecraft:diamond_axe", new LootEntryReplacement("minecraft:diamond", 3)),
-                        Map.entry("minecraft:diamond_shovel", new LootEntryReplacement("minecraft:diamond", 1)),
-                        Map.entry("minecraft:diamond_sword", new LootEntryReplacement("minecraft:diamond", 2)),
-                        Map.entry("minecraft:diamond_hoe", new LootEntryReplacement("minecraft:diamond", 2)),
-                        Map.entry("minecraft:diamond_spear", new LootEntryReplacement("minecraft:diamond", 1)),
-                        Map.entry("minecraft:iron_helmet", new LootEntryReplacement("minecraft:iron_ingot", 5)),
-                        Map.entry("minecraft:iron_chestplate", new LootEntryReplacement("minecraft:iron_ingot", 8)),
-                        Map.entry("minecraft:iron_leggings", new LootEntryReplacement("minecraft:iron_ingot", 7)),
-                        Map.entry("minecraft:iron_boots", new LootEntryReplacement("minecraft:iron_ingot", 4)),
-                        Map.entry("minecraft:iron_pickaxe", new LootEntryReplacement("minecraft:iron_ingot", 3)),
-                        Map.entry("minecraft:iron_axe", new LootEntryReplacement("minecraft:iron_ingot", 3)),
-                        Map.entry("minecraft:iron_shovel", new LootEntryReplacement("minecraft:iron_ingot", 1)),
-                        Map.entry("minecraft:iron_sword", new LootEntryReplacement("minecraft:iron_ingot", 2)),
-                        Map.entry("minecraft:iron_hoe", new LootEntryReplacement("minecraft:iron_ingot", 2)),
-                        Map.entry("minecraft:iron_spear", new LootEntryReplacement("minecraft:iron_ingot", 1)),
-                        Map.entry("farmersdelight:diamond_knife", new LootEntryReplacement("minecraft:diamond", 1)),
-                        Map.entry("farmersdelight:copper_knife", new LootEntryReplacement("minecraft:copper_ingot", 1)),
-                        Map.entry("farmersdelight:iron_knife", new LootEntryReplacement("minecraft:iron_ingot", 1)),
-                        Map.entry("minecraft:stone_pickaxe", new LootEntryReplacement("minecraft:cobblestone", 3)),
-                        Map.entry("minecraft:stone_shovel", new LootEntryReplacement("minecraft:cobblestone", 1)),
-                        Map.entry("minecraft:stone_sword", new LootEntryReplacement("minecraft:cobblestone", 2)),
-                        Map.entry("minecraft:stone_axe", new LootEntryReplacement("minecraft:cobblestone", 3)),
-                        Map.entry("minecraft:stone_hoe", new LootEntryReplacement("minecraft:cobblestone", 2)),
-                        Map.entry("minecraft:stone_spear", new LootEntryReplacement("minecraft:cobblestone", 1)),
-                        Map.entry("minecraft:copper_pickaxe", new LootEntryReplacement("minecraft:copper_ingot", 3)),
-                        Map.entry("minecraft:copper_shovel", new LootEntryReplacement("minecraft:copper_ingot", 1)),
-                        Map.entry("minecraft:copper_sword", new LootEntryReplacement("minecraft:copper_ingot", 2)),
-                        Map.entry("minecraft:copper_axe", new LootEntryReplacement("minecraft:copper_ingot", 3)),
-                        Map.entry("minecraft:copper_hoe", new LootEntryReplacement("minecraft:copper_ingot", 2)),
-                        Map.entry("minecraft:copper_spear", new LootEntryReplacement("minecraft:copper_ingot", 1))
+                config.loot.lootEntryReplacements.validateAndSet(List.of(
+                        new LootEntryReplacement("minecraft:diamond_helmet", "minecraft:diamond", 5),
+                        new LootEntryReplacement("minecraft:diamond_chestplate", "minecraft:diamond", 8),
+                        new LootEntryReplacement("minecraft:diamond_leggings", "minecraft:diamond", 7),
+                        new LootEntryReplacement("minecraft:diamond_boots", "minecraft:diamond", 4),
+                        new LootEntryReplacement("minecraft:diamond_pickaxe", "minecraft:diamond", 3),
+                        new LootEntryReplacement("minecraft:diamond_axe", "minecraft:diamond", 3),
+                        new LootEntryReplacement("minecraft:diamond_shovel", "minecraft:diamond", 1),
+                        new LootEntryReplacement("minecraft:diamond_sword", "minecraft:diamond", 2),
+                        new LootEntryReplacement("minecraft:diamond_hoe", "minecraft:diamond", 2),
+                        new LootEntryReplacement("minecraft:diamond_spear", "minecraft:diamond", 1),
+                        new LootEntryReplacement("minecraft:iron_helmet", "minecraft:iron_ingot", 5),
+                        new LootEntryReplacement("minecraft:iron_chestplate", "minecraft:iron_ingot", 8),
+                        new LootEntryReplacement("minecraft:iron_leggings", "minecraft:iron_ingot", 7),
+                        new LootEntryReplacement("minecraft:iron_boots", "minecraft:iron_ingot", 4),
+                        new LootEntryReplacement("minecraft:iron_pickaxe", "minecraft:iron_ingot", 3),
+                        new LootEntryReplacement("minecraft:iron_axe", "minecraft:iron_ingot", 3),
+                        new LootEntryReplacement("minecraft:iron_shovel", "minecraft:iron_ingot", 1),
+                        new LootEntryReplacement("minecraft:iron_sword", "minecraft:iron_ingot", 2),
+                        new LootEntryReplacement("minecraft:iron_hoe", "minecraft:iron_ingot", 2),
+                        new LootEntryReplacement("minecraft:iron_spear", "minecraft:iron_ingot", 1),
+                        new LootEntryReplacement("farmersdelight:diamond_knife", "minecraft:diamond", 1),
+                        new LootEntryReplacement("farmersdelight:copper_knife", "minecraft:copper_ingot", 1),
+                        new LootEntryReplacement("farmersdelight:iron_knife", "minecraft:iron_ingot", 1),
+                        new LootEntryReplacement("minecraft:stone_pickaxe", "minecraft:cobblestone", 3),
+                        new LootEntryReplacement("minecraft:stone_shovel", "minecraft:cobblestone", 1),
+                        new LootEntryReplacement("minecraft:stone_sword", "minecraft:cobblestone", 2),
+                        new LootEntryReplacement("minecraft:stone_axe", "minecraft:cobblestone", 3),
+                        new LootEntryReplacement("minecraft:stone_hoe", "minecraft:cobblestone", 2),
+                        new LootEntryReplacement("minecraft:stone_spear", "minecraft:cobblestone", 1),
+                        new LootEntryReplacement("minecraft:copper_pickaxe", "minecraft:copper_ingot", 3),
+                        new LootEntryReplacement("minecraft:copper_shovel", "minecraft:copper_ingot", 1),
+                        new LootEntryReplacement("minecraft:copper_sword", "minecraft:copper_ingot", 2),
+                        new LootEntryReplacement("minecraft:copper_axe", "minecraft:copper_ingot", 3),
+                        new LootEntryReplacement("minecraft:copper_hoe", "minecraft:copper_ingot", 2),
+                        new LootEntryReplacement("minecraft:copper_spear", "minecraft:copper_ingot", 1)
                 ));
                 config.loot.totemMap.validateAndSet(orderedMap(
                         Map.entry("minecraft:jungle_temple", 0.5),
@@ -161,14 +168,17 @@ public enum Preset {
                         Map.entry("minecraft:deepslate_gold_ore", 3.0),
                         Map.entry("minecraft:nether_gold_ore", 0.75)
                 ));
-                config.experience.coal.validateAndSet(new ValidatedPair.Tuple<>(0, 3));
-                config.experience.netherGold.validateAndSet(new ValidatedPair.Tuple<>(0, 3));
-                config.experience.lapis.validateAndSet(new ValidatedPair.Tuple<>(3, 7));
-                config.experience.diamond.validateAndSet(new ValidatedPair.Tuple<>(7, 10));
-                config.experience.emerald.validateAndSet(new ValidatedPair.Tuple<>(12, 15));
-                config.experience.redstone.validateAndSet(new ValidatedPair.Tuple<>(3, 7));
-                config.experience.quartz.validateAndSet(new ValidatedPair.Tuple<>(3, 7));
+                config.experience.blockXpReplacements.validateAndSet(List.of(
+                        BlockXpReplacement.of(0, 3, "minecraft:coal_ore", "minecraft:deepslate_coal_ore"),
+                        BlockXpReplacement.of(0, 3, "minecraft:nether_gold_ore"),
+                        BlockXpReplacement.of(3, 7, "minecraft:lapis_ore", "minecraft:deepslate_lapis_ore"),
+                        BlockXpReplacement.of(7, 10, "minecraft:diamond_ore", "minecraft:deepslate_diamond_ore"),
+                        BlockXpReplacement.of(12, 15, "minecraft:emerald_ore", "minecraft:deepslate_emerald_ore"),
+                        BlockXpReplacement.of(3, 7, "minecraft:redstone_ore", "minecraft:deepslate_redstone_ore"),
+                        BlockXpReplacement.of(3, 7, "minecraft:nether_quartz_ore")
+                ));
                 config.experience.noEnderDragonXpAfterFirst.validateAndSet(true);
+                config.experience.noCookingRecipeXp.validateAndSet(true);
                 config.experience.noFishingXp.validateAndSet(true);
                 config.experience.noMobXpDrops.validateAndSet(true);
                 config.experience.noXpFromTrading.validateAndSet(true);
@@ -194,8 +204,8 @@ public enum Preset {
                 config.modIntegration.clifftreeSereneSeasonsBiomeTags.validateAndSet(true);
                 config.modIntegration.enderscapeStunBurstInEndCities.validateAndSet(true);
                 config.modIntegration.enderscapeStunBurstChance.validateAndSet(0.05);
-                config.modIntegration.coffinActivationRange.validateAndSet(8);
                 config.modIntegration.chalkVillageLootOnly.validateAndSet(true);
+                config.modIntegration.dntPenchantEnchantmentTags.validateAndSet(true);
 
                 // Item stats
                 config.itemStats.validateAndSet(affogatoItemStats());
@@ -217,6 +227,7 @@ public enum Preset {
                 config.misc.suppressWorldgenReadWarning.validateAndSet(true);
                 config.misc.guidanceAdvancements.validateAndSet(true);
                 config.misc.smoothOldMinecarts.validateAndSet(true);
+                config.misc.rightClickHarvest.validateAndSet(true);
             }
             case DISABLE_ALL -> {
                 // Packs
@@ -244,7 +255,7 @@ public enum Preset {
                 config.exhaustionValues.throwWeapon.validateAndSet(0F);
 
                 // Loot
-                config.loot.lootEntryReplacements.validateAndSet(Map.of());
+                config.loot.lootEntryReplacements.validateAndSet(List.of());
                 config.loot.totemMap.validateAndSet(Map.of());
                 config.loot.emeraldBlockResetsVaults.validateAndSet(false);
                 config.loot.randomLootExcludedEnchantments.validateAndSet(List.of());
@@ -264,14 +275,9 @@ public enum Preset {
                 // Experience
                 config.experience.recipeXpSwapByResult.validateAndSet(Map.of());
                 config.experience.recipeXpSwapByInput.validateAndSet(Map.of());
-                config.experience.coal.validateAndSet(new ValidatedPair.Tuple<>(0, 2));
-                config.experience.netherGold.validateAndSet(new ValidatedPair.Tuple<>(0, 1));
-                config.experience.lapis.validateAndSet(new ValidatedPair.Tuple<>(2, 5));
-                config.experience.diamond.validateAndSet(new ValidatedPair.Tuple<>(3, 7));
-                config.experience.emerald.validateAndSet(new ValidatedPair.Tuple<>(3, 7));
-                config.experience.redstone.validateAndSet(new ValidatedPair.Tuple<>(1, 5));
-                config.experience.quartz.validateAndSet(new ValidatedPair.Tuple<>(2, 5));
+                config.experience.blockXpReplacements.validateAndSet(List.of());
                 config.experience.noEnderDragonXpAfterFirst.validateAndSet(false);
+                config.experience.noCookingRecipeXp.validateAndSet(false);
                 config.experience.noFishingXp.validateAndSet(false);
                 config.experience.noMobXpDrops.validateAndSet(false);
                 config.experience.noXpFromTrading.validateAndSet(false);
@@ -297,8 +303,8 @@ public enum Preset {
                 config.modIntegration.clifftreeSereneSeasonsBiomeTags.validateAndSet(false);
                 config.modIntegration.enderscapeStunBurstInEndCities.validateAndSet(false);
                 config.modIntegration.enderscapeStunBurstChance.validateAndSet(0.05);
-                config.modIntegration.coffinActivationRange.validateAndSet(48);
                 config.modIntegration.chalkVillageLootOnly.validateAndSet(false);
+                config.modIntegration.dntPenchantEnchantmentTags.validateAndSet(false);
 
                 // Item stats
                 config.itemStats.validateAndSet(List.of());
@@ -320,6 +326,7 @@ public enum Preset {
                 config.misc.suppressWorldgenReadWarning.validateAndSet(false);
                 config.misc.guidanceAdvancements.validateAndSet(false);
                 config.misc.smoothOldMinecarts.validateAndSet(false);
+                config.misc.rightClickHarvest.validateAndSet(false);
             }
         }
     }
@@ -332,7 +339,6 @@ public enum Preset {
                 ItemStatModification.durability(384, "minecraft:shield"),
                 ItemStatModification.durability(320, "minecraft:crossbow"),
                 ItemStatModification.durability(384, "minecraft:trident"),
-                ItemStatModification.durability(240, "reliable_gliders:glider"),
                 ItemStatModification.durability(384, "rearm:netherite_bow"),
                 ItemStatModification.durability(480, "rearm:netherite_crossbow")
         ));
