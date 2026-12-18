@@ -186,15 +186,8 @@ public enum Preset implements EnumTranslatable {
                 // Combat
                 config.combat.eatTimeIncrease.validateAndSet(1.6F);
                 config.combat.eatCancel.validateAndSet(true);
-                config.combat.blazeFollowRange.validateAndSet(32);
-                config.combat.illusionerFollowRange.validateAndSet(16);
-                config.combat.pillagerFollowRange.validateAndSet(24);
-                config.combat.ravagerFollowRange.validateAndSet(16);
                 config.combat.ravagerRoarKnockbackMult.validateAndSet(0.1F);
-                config.combat.zombieFollowRange.validateAndSet(16);
-                config.combat.zombieAlertOtherRange.validateAndSet(35);
                 config.combat.drownedTridentThrowDelay.validateAndSet(80);
-                config.combat.endermanAttackDelay.validateAndSet(40);
                 config.combat.shieldProjectileDamageDivisor.validateAndSet(3F);
 
                 // Mod integration
@@ -285,15 +278,8 @@ public enum Preset implements EnumTranslatable {
                 // Combat
                 config.combat.eatTimeIncrease.validateAndSet(0F);
                 config.combat.eatCancel.validateAndSet(false);
-                config.combat.blazeFollowRange.validateAndSet(48);
-                config.combat.illusionerFollowRange.validateAndSet(32);
-                config.combat.pillagerFollowRange.validateAndSet(32);
-                config.combat.ravagerFollowRange.validateAndSet(32);
                 config.combat.ravagerRoarKnockbackMult.validateAndSet(1.0F);
-                config.combat.zombieFollowRange.validateAndSet(35);
-                config.combat.zombieAlertOtherRange.validateAndSet(35);
                 config.combat.drownedTridentThrowDelay.validateAndSet(40);
-                config.combat.endermanAttackDelay.validateAndSet(20);
                 config.combat.shieldProjectileDamageDivisor.validateAndSet(1F);
 
                 // Mod integration

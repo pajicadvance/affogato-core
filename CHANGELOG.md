@@ -1,11 +1,1 @@
-- Updated to Minecraft 26.4.
-- Added translations for all config options, with descriptions.
-- Removed compatibility features which are redundant in 26.4.
-- Removed Universal Ores, Trailier Tales, Variants & Ventures, Reliable Gliders and Simple Kiln compatibility.
-- The anti-farm pack now covers the vanilla Frostbite, replacing the Embers and Icicles integration.
-- Added right-click harvesting (`rightClickHarvest`) for crops, nether wart and cocoa, with support for Farmer's Delight rice and tomatoes.
-- Added Dungeons and Taverns + Penchant compatibility (`dntPenchantEnchantmentTags`), which adds Dungeons and Taverns enchantments to the Penchant unique enchantments tag.
-- Replaced the per-ore XP options with `blockXpReplacements`, a list of block ID groups with a minimum and maximum XP drop. It works with any block that drops XP when mined, including modded ores.
-- Changed `lootEntryReplacements` from a map to a list. The original item is now a field of each entry.
-- Recipe XP swaps (`recipeXpSwapByResult` and `recipeXpSwapByInput`) no longer remove XP from all other cooking recipes. This is now done by the separate `noCookingRecipeXp` option, and the swaps take priority over it.
-- List options using custom entries (`itemStats`, `lootEntryReplacements` and `blockXpReplacements`) now open in a full-width list, with entries titled by their contents and an Add entry button at the bottom.
+- Removed the mob follow range options (`blazeFollowRange`, `illusionerFollowRange`, `pillagerFollowRange`, `ravagerFollowRange`, `zombieFollowRange` and `zombieAlertOtherRange`) and `endermanAttackDelay`. These are now covered by ReArm.

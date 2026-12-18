@@ -19,8 +19,7 @@ Features:
 - Specify the XP reward for smelting and blasting recipes which match the specified input or output item. These take priority over removing XP rewards from cooking recipes.
 - Adjust the amount of XP dropped from mining ore or any other block that drops XP.
 - Prevent XP drops from all mobs, fishing, trading, and Ender Dragon kills after the first.
-- Adjust follow range for blazes, illusioners, pillagers, ravagers and zombies, and the range in which zombies alert other zombies.
-- Adjust the delay between drowned trident throws and between enderman attacks.
+- Adjust the delay between drowned trident throws.
 - Reduce the knockback of the ravager roar with a multiplier.
 - Reduce the durability damage shields take from projectiles.
 - Disable rapid healing. Works with AppleSkin.

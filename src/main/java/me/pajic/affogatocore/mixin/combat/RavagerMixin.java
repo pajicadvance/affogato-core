@@ -1,6 +1,5 @@
 package me.pajic.affogatocore.mixin.combat;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import me.pajic.affogatocore.AffogatoCore;
@@ -11,17 +10,6 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(Ravager.class)
 public class RavagerMixin {
-
-    @ModifyExpressionValue(
-            method = "createAttributes",
-            at = @At(
-                    value = "CONSTANT",
-                    args = "doubleValue=32.0"
-            )
-    )
-    private static double modifyFollowRange(double original) {
-        return AffogatoCore.CONFIG.combat.ravagerFollowRange.get();
-    }
 
     @WrapOperation(
             method = "strongKnockback",
