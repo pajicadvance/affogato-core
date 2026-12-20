@@ -217,10 +217,13 @@ public enum Preset implements EnumTranslatable {
                 config.misc.ironMinesObsidian.validateAndSet(true);
                 config.misc.moreStoneTypesInStoneCraftingRecipes.validateAndSet(true);
                 config.misc.noVillagerRerolling.validateAndSet(true);
-                config.misc.suppressWorldgenReadWarning.validateAndSet(true);
                 config.misc.guidanceAdvancements.validateAndSet(true);
                 config.misc.smoothOldMinecarts.validateAndSet(true);
                 config.misc.rightClickHarvest.validateAndSet(true);
+
+                config.performance.fastEntityCollisions.validateAndSet(true);
+                config.performance.avoidChunkGenerationWaits.validateAndSet(true);
+                config.performance.suppressWorldgenReadWarning.validateAndSet(true);
             }
             case DISABLE_ALL -> {
                 // Packs
@@ -309,10 +312,13 @@ public enum Preset implements EnumTranslatable {
                 config.misc.ironMinesObsidian.validateAndSet(false);
                 config.misc.moreStoneTypesInStoneCraftingRecipes.validateAndSet(false);
                 config.misc.noVillagerRerolling.validateAndSet(false);
-                config.misc.suppressWorldgenReadWarning.validateAndSet(false);
                 config.misc.guidanceAdvancements.validateAndSet(false);
                 config.misc.smoothOldMinecarts.validateAndSet(false);
                 config.misc.rightClickHarvest.validateAndSet(false);
+
+                config.performance.fastEntityCollisions.validateAndSet(false);
+                config.performance.avoidChunkGenerationWaits.validateAndSet(false);
+                config.performance.suppressWorldgenReadWarning.validateAndSet(false);
             }
         }
     }

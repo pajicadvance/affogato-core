@@ -23,6 +23,25 @@ loom {
     }
 }
 
+fabricApi.configureTests {
+    createSourceSet = true
+    modId = "affogatocore_gametest"
+    enableGameTests = true
+    enableClientGameTests = false
+    eula = true
+}
+
+tasks.named("check") {
+    setDependsOn(dependsOn.findAll { !(it instanceof CharSequence && it.toString() == "runGameTest") })
+}
+
+tasks.named("processGametestResources", ProcessResources) {
+    def mainResources = sourceSets.main.output.resourcesDir
+    filesMatching("fabric.mod.json") {
+        if (file.toPath().startsWith(mainResources.toPath())) exclude()
+    }
+}
+
 repositories {
     maven {url = "https://maven.terraformersmc.com/"}
     maven {url = "https://maven.fzzyhmstrs.me/"}
@@ -45,6 +64,7 @@ dependencies {
     compileOnly("net.peanuuutz.tomlkt:tomlkt-jvm:0.3.7")
     compileOnlyApi("net.caffeinemc:sodium-fabric-api:${project.sodium}")
     runtimeOnly("net.caffeinemc:sodium-fabric:${project.sodium}")
+    gametestRuntimeOnly("maven.modrinth:lithium:${project.lithium}")
     compileOnly("maven.modrinth:iris:${project.iris}")
     compileOnly("maven.modrinth:farmers-delight-refabricated:${project.fdrf}")
     compileOnly(files("../simple-smithing-overhaul/versions/26.4-fabric/build/libs/simple_smithing_overhaul-fabric-${project.simple_smithing_overhaul}+26.4.jar"))

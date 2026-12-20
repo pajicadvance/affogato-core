@@ -1,1 +1,1 @@
-- Removed the mob follow range options (`blazeFollowRange`, `illusionerFollowRange`, `pillagerFollowRange`, `ravagerFollowRange`, `zombieFollowRange` and `zombieAlertOtherRange`) and `endermanAttackDelay`. These are now covered by ReArm.
+- Added optimizations for entity collisions and Elytra flight at high speeds.

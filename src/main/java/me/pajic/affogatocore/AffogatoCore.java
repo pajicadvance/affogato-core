@@ -8,6 +8,7 @@ import me.pajic.affogatocore.pack.ModDataPacks;
 import me.pajic.affogatocore.item.ItemStatModifications;
 import me.pajic.affogatocore.item.ModItems;
 import me.pajic.affogatocore.mixson.MixsonInitializer;
+import me.pajic.affogatocore.performance.ModTicketTypes;
 import me.pajic.affogatocore.recipe.ExampleCraftingRecipe;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
@@ -31,6 +32,7 @@ public class AffogatoCore implements ModInitializer {
         ModDataPacks.init();
         ItemStatModifications.init();
         RightClickHarvest.init();
+        ModTicketTypes.init();
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, id("example_crafting"), ExampleCraftingRecipe.SERIALIZER);
         if (Preset.detect(CONFIG)) CONFIG.save();
         CONFIG.preset.listenToEntry(presetEntry -> Preset.apply(presetEntry.get()));

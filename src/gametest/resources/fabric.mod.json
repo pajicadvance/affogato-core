@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "affogatocore_gametest",
+  "version": "1.0.0",
+  "name": "Affogato Core Game Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "me.pajic.affogatocore.gametest.AxisCollisionGameTests",
+      "me.pajic.affogatocore.gametest.UnverifiedMoveGameTests"
+    ]
+  },
+  "depends": {
+    "affogatocore": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}

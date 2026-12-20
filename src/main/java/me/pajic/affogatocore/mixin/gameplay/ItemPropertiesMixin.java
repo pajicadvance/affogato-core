@@ -15,7 +15,7 @@ import java.util.Set;
 @Mixin(Item.Properties.class)
 public class ItemPropertiesMixin {
 
-    @Unique private static final Set<ResourceKey<ContextIntProvider>> DISALLOWED_FUELS = Set.of(
+    @Unique private static final Set<ResourceKey<ContextIntProvider>> ac$DISALLOWED_FUELS = Set.of(
             ContextIntProviders.COOKING_TIME_BLAZE_ROD,
             ContextIntProviders.COOKING_TIME_DRIED_KELP_BLOCK,
             ContextIntProviders.COOKING_TIME_WOOL,
@@ -25,7 +25,7 @@ public class ItemPropertiesMixin {
 
     @WrapMethod(method = "cookingFuel")
     private Item.Properties removeFuels(ResourceKey<ContextIntProvider> burnTime, Operation<Item.Properties> original) {
-        if (AffogatoCore.CONFIG.packs.antiFarmPack.get() && DISALLOWED_FUELS.stream().anyMatch(
+        if (AffogatoCore.CONFIG.packs.antiFarmPack.get() && ac$DISALLOWED_FUELS.stream().anyMatch(
                 key -> key.identifier().equals(burnTime.identifier())
         )) return (Item.Properties) (Object) this;
         return original.call(burnTime);

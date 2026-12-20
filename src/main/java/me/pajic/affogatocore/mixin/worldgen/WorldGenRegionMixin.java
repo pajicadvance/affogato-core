@@ -11,6 +11,6 @@ public class WorldGenRegionMixin {
 
     @WrapMethod(method = "warnIfReadOutsideWriteZone")
     private void suppressWarning(int chunkX, int chunkZ, Operation<Void> original) {
-        if (!AffogatoCore.CONFIG.misc.suppressWorldgenReadWarning.get()) original.call(chunkX, chunkZ);
+        if (!AffogatoCore.CONFIG.performance.suppressWorldgenReadWarning.get()) original.call(chunkX, chunkZ);
     }
 }

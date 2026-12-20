@@ -1,6 +1,8 @@
 package me.pajic.affogatocore.config;
 
 import me.fzzyhmstrs.fzzy_config.annotations.Version;
+import me.fzzyhmstrs.fzzy_config.api.ConfigApi;
+import me.fzzyhmstrs.fzzy_config.api.FileType;
 import me.fzzyhmstrs.fzzy_config.config.Config;
 import me.fzzyhmstrs.fzzy_config.config.ConfigSection;
 import me.fzzyhmstrs.fzzy_config.event.api.ServerUpdateContext;
@@ -21,13 +23,19 @@ import me.pajic.affogatocore.util.BlockXpReplacement;
 import me.pajic.affogatocore.util.ItemStatModification;
 import me.pajic.affogatocore.util.LootEntryReplacement;
 import net.minecraft.network.chat.Component;
+import net.peanuuutz.tomlkt.Toml;
+import net.peanuuutz.tomlkt.TomlElement;
+import net.peanuuutz.tomlkt.TomlLiteral;
+import net.peanuuutz.tomlkt.TomlTable;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.File;
+import java.nio.file.Files;
 import java.util.List;
 import java.util.function.Function;
 
 @SuppressWarnings({"unchecked", "rawtypes"})
-@Version(version = 1)
+@Version(version = 2)
 public class ModConfig extends Config {
 
     public ModConfig() {
@@ -49,6 +57,27 @@ public class ModConfig extends Config {
         if (Preset.detect(this)) save();
     }
 
+    @Override
+    public void update(int deserializedVersion) {
+        if (deserializedVersion < 2) {
+            TomlElement misc = readOldConfig().get("misc");
+            if (misc instanceof TomlTable miscTable && miscTable.get("suppressWorldgenReadWarning") instanceof TomlLiteral literal) {
+                performance.suppressWorldgenReadWarning.validateAndSet(Boolean.parseBoolean(literal.getContent()));
+            }
+        }
+    }
+
+    private TomlTable readOldConfig() {
+        if (fileType() != FileType.TOML) return TomlTable.Companion.getEmpty();
+        File file = new File(ConfigApi.makeDir(getFolder(), getSubfolder()).getFirst(), getName() + FileType.TOML.suffix());
+        try {
+            return Toml.Default.parseToTomlTable(Files.readString(file.toPath()));
+        } catch (Exception e) {
+            AffogatoCore.LOGGER.warn("Failed to read old config values from {}", file, e);
+            return TomlTable.Companion.getEmpty();
+        }
+    }
+
     public ValidatedEnum<Preset> preset = new ValidatedEnum<>(Preset.DISABLE_ALL);
     public Packs packs = new Packs();
     public ExhaustionValues exhaustionValues = new ExhaustionValues();
@@ -56,6 +85,7 @@ public class ModConfig extends Config {
     public Worldgen worldgen = new Worldgen();
     public Experience experience = new Experience();
     public Combat combat = new Combat();
+    public Performance performance = new Performance();
     public ModIntegration modIntegration = new ModIntegration();
     public ValidatedWideList<ItemStatModification> itemStats = wideList(
             new ValidatedAny<>(new ItemStatModification()),
@@ -151,6 +181,12 @@ public class ModConfig extends Config {
         public ValidatedFloat shieldProjectileDamageDivisor = new ValidatedFloat(1);
     }
 
+    public static class Performance extends ConfigSection {
+        public ValidatedBoolean fastEntityCollisions = new ValidatedBoolean(false);
+        public ValidatedBoolean avoidChunkGenerationWaits = new ValidatedBoolean(false);
+        public ValidatedBoolean suppressWorldgenReadWarning = new ValidatedBoolean(false);
+    }
+
     public static class Misc extends ConfigSection {
         public ValidatedBoolean hardDifficultyDefault = new ValidatedBoolean(false);
         public ValidatedBoolean noRapidHealing = new ValidatedBoolean(false);
@@ -165,7 +201,6 @@ public class ModConfig extends Config {
         public ValidatedBoolean ironMinesObsidian = new ValidatedBoolean(false);
         public ValidatedBoolean moreStoneTypesInStoneCraftingRecipes = new ValidatedBoolean(false);
         public ValidatedBoolean noVillagerRerolling = new ValidatedBoolean(false);
-        public ValidatedBoolean suppressWorldgenReadWarning = new ValidatedBoolean(false);
         public ValidatedBoolean guidanceAdvancements = new ValidatedBoolean(false);
         public ValidatedBoolean smoothOldMinecarts = new ValidatedBoolean(false);
         public ValidatedBoolean rightClickHarvest = new ValidatedBoolean(false);

@@ -18,7 +18,7 @@ import java.util.Set;
 @Mixin(CreativeModeTab.class)
 public class CreativeModeTabMixin {
 
-    @Unique private static final List<String> EG_HIDDEN_TOOLS = List.of(
+    @Unique private static final List<String> ac$EG_HIDDEN_TOOLS = List.of(
             "minecraft:stone_pickaxe",
             "minecraft:stone_shovel",
             "minecraft:stone_sword",
@@ -41,12 +41,12 @@ public class CreativeModeTabMixin {
             at = @At("TAIL")
     )
     private void hideItems(CallbackInfo ci) {
-        filter(displayItems);
-        filter(displayItemsSearchTab);
+        ac$filter(displayItems);
+        ac$filter(displayItemsSearchTab);
     }
 
     @Unique
-    private void filter(Collection<ItemStack> items) {
-        items.removeIf(stack -> (AffogatoCore.CONFIG.packs.earlyGameExtension.get() && EG_HIDDEN_TOOLS.contains(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString())));
+    private void ac$filter(Collection<ItemStack> items) {
+        items.removeIf(stack -> (AffogatoCore.CONFIG.packs.earlyGameExtension.get() && ac$EG_HIDDEN_TOOLS.contains(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString())));
     }
 }
