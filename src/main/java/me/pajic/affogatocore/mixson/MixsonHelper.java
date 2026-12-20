@@ -27,6 +27,7 @@ public class MixsonHelper {
     public static final MixsonCodec<String> TEXT = textCodec(".txt");
     public static final MixsonCodec<String> FRAGMENT_SHADER = textCodec(".fsh");
     public static final MixsonCodec<String> SHADER_INCLUDE = textCodec(".glsl");
+    public static final MixsonCodec<String> EMF_PART_MODEL = textCodec(".jpm");
 
     private static MixsonCodec<String> textCodec(String extensionAndDot) {
         return new MixsonCodec<>() {

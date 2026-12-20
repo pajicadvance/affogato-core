@@ -1,1 +1,1 @@
-- Added optimizations for entity collisions and Elytra flight at high speeds.
+- Added fix for guard villager hats in [FMRP](https://modrinth.com/resourcepack/freshly-modded).

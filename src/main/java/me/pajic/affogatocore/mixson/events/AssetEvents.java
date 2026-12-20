@@ -61,7 +61,31 @@ public class AssetEvents {
                     context.setFile(context.getFile().replace("ivec3(col*255.)", "ivec3(round(col*255.))"));
                 }
         );
+        MixsonHelper.registerMultiText(
+                "Freshly Modded guard hat fix",
+                MixsonHelper.EMF_PART_MODEL,
+                index -> index.id().toString().equals("semos:entity_animations/non_library_files/humanoids/model_specific/fmrp/guard_villagers_2"),
+                context -> {
+                    if (!AffogatoCoreClient.CONFIG.freshlyModdedGuardHatFix.get()) return;
+                    Matcher matcher = FRESHLY_MODDED_GUARD_HAT_FOLLOWING.matcher(context.getFile());
+                    if (matcher.find()) context.setFile(matcher.replaceFirst(Matcher.quoteReplacement(FRESHLY_MODDED_GUARD_HAT_FOLLOWING_REPLACEMENT)));
+                }
+        );
     }
+
+    private static final Pattern FRESHLY_MODDED_GUARD_HAT_FOLLOWING = Pattern.compile(
+            "\"hat\\.rx\"\\s*:\\s*\"head\\.rx\".*?\"hat\\.tz\"\\s*:\\s*\"head\\.tz\"",
+            Pattern.DOTALL
+    );
+
+    private static final String FRESHLY_MODDED_GUARD_HAT_FOLLOWING_REPLACEMENT = """
+            "varb.following_hat":"true",
+            			"hat.rx":"hat.rx",
+            			"hat.ry":"hat.ry",
+            			"hat.rz":"hat.rz",
+            			"hat.tx":"hat.tx",
+            			"hat.ty":"if(is_riding,hat.ty-6,if(varb.in_water,hat.ty-10,hat.ty))",
+            			"hat.tz":"hat.tz\"""";
 
     private static final Pattern DELIGHT_MAP_BLOCK_LIGHT_FUNCTION = Pattern.compile(
             "vec3 getAdjustedBlockLightColour\\(float level\\) \\{.*?\\n}",
