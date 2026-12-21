@@ -17,6 +17,8 @@
   "affogatocore.config.packs.antiFarmPack.desc": "Removes mob drops which most resource farms rely on and increases mob loot drop chances and quantities across the board. Also reduces the iron and gold required in recipes, increases quartz drops and prevents using wool, blaze rods and dried kelp blocks as fuel.",
   "affogatocore.config.packs.villagerTradeRebalance": "Affogato Villager Trade Rebalance",
   "affogatocore.config.packs.villagerTradeRebalance.desc": "Removes the Cleric's Bottle o' Enchanting trade and the Farmer's Golden Carrot trade and the Butcher's Dried Kelp Block trade, and replaces the Fletcher's stick trade with a trade for 16 logs of the wood that grows in the villager's biome. If Farmer's Delight is present, the Butcher sells Ham in place of the Dried Kelp Block trade.",
+  "affogatocore.config.packs.structureShulkerBoxReplacement": "Affogato Structure Shulker Box Replacement",
+  "affogatocore.config.packs.structureShulkerBoxReplacement.desc": "If Deeper Delvings is present, replaces shulker boxes in End structures from vanilla, Enderscape and Dungeons and Taverns with Purpur Reliquaries. The loot stays the same.",
   "affogatocore.config.exhaustionValues": "Exhaustion Values",
   "affogatocore.config.exhaustionValues.desc": "Adjust exhaustion values for all vanilla actions and a few additional actions that don't cause any exhaustion in vanilla.",
   "affogatocore.config.exhaustionValues.attack": "Attack",

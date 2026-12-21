@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "minecraft:end_city",
+      "required": false
+    },
+    {
+      "id": "enderscape:end_city",
+      "required": false
+    },
+    {
+      "id": "enderscape:end_haven",
+      "required": false
+    },
+    {
+      "id": "enderscape:mirestone_ruins",
+      "required": false
+    },
+    {
+      "id": "nova_structures:end_castle",
+      "required": false
+    },
+    {
+      "id": "nova_structures:end_ship",
+      "required": false
+    },
+    {
+      "id": "nova_structures:end_lighthouse",
+      "required": false
+    }
+  ]
+}

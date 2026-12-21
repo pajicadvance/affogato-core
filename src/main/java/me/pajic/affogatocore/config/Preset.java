@@ -67,6 +67,7 @@ public enum Preset implements EnumTranslatable {
                 config.packs.recipeAdditions.validateAndSet(true);
                 config.packs.antiFarmPack.validateAndSet(true);
                 config.packs.villagerTradeRebalance.validateAndSet(true);
+                config.packs.structureShulkerBoxReplacement.validateAndSet(true);
 
                 // Exhaustion values
                 config.exhaustionValues.attack.validateAndSet(0.5F);
@@ -237,6 +238,7 @@ public enum Preset implements EnumTranslatable {
                 config.packs.recipeAdditions.validateAndSet(false);
                 config.packs.antiFarmPack.validateAndSet(false);
                 config.packs.villagerTradeRebalance.validateAndSet(false);
+                config.packs.structureShulkerBoxReplacement.validateAndSet(false);
 
                 // Exhaustion values
                 config.exhaustionValues.attack.validateAndSet(0.1F);

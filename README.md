@@ -90,6 +90,8 @@ Packs (toggleable via config):
     - Allows crafting crying obsidian by combining obsidian and a ghast tear.
     - Allows crafting glowstone dust by combining redstone and blaze powder.
     - If Farmer's Delight is present, replaces the cake recipe with one using milk bottles, sugar, sweet berries, an egg, pie crust and apple cider.
+- Affogato Structure Shulker Box Replacement:
+    - If Deeper Delvings is present, replaces shulker boxes in End structures from vanilla, Enderscape and Dungeons and Taverns with Purpur Reliquaries. The loot stays the same.
 - Hold My Items Stab Animations (client config): If Hold My Items is present, attacking with Farmer's Delight knives and the Enderscape dagger plays a stabbing animation.
 - Affogato Language Overrides (client config):
     - Replaces certain item names and item descriptions.

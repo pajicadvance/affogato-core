@@ -1,0 +1,5 @@
+{
+  "structures": "#affogatocore:replaces_shulker_boxes",
+  "replace": "#minecraft:shulker_boxes",
+  "chest": "deeper_delvings:purpur_reliquary"
+}

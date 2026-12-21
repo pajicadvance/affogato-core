@@ -30,5 +30,8 @@ public class ModDataPacks {
                     "villager_trades/fd", "Villager trade rebalance - Farmer's Delight integration"
             );
         }
+        if (AffogatoCore.CONFIG.packs.structureShulkerBoxReplacement.get() && CompatFlags.DEEPER_DELVINGS_LOADED) {
+            PackUtil.registerPersistentPack("structure_shulker_boxes", "Structure shulker box replacement");
+        }
     }
 }

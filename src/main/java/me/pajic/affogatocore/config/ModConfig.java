@@ -106,6 +106,7 @@ public class ModConfig extends Config {
         public ValidatedBoolean recipeAdditions = new ValidatedBoolean(false);
         public ValidatedBoolean antiFarmPack = new ValidatedBoolean(false);
         public ValidatedBoolean villagerTradeRebalance = new ValidatedBoolean(false);
+        public ValidatedBoolean structureShulkerBoxReplacement = new ValidatedBoolean(false);
     }
 
     public static class ExhaustionValues extends ConfigSection {
