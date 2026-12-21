@@ -1,0 +1,74 @@
+{
+  "wants": {
+    "id": "minecraft:oak_log",
+    "count": 16
+  },
+  "gives": {
+    "id": "minecraft:emerald"
+  },
+  "max_uses": 16,
+  "xp": 2,
+  "reputation_discount": 0.05,
+  "merchant_predicate": {
+    "type": "minecraft:inverted",
+    "term": {
+      "type": "minecraft:any_of",
+      "terms": [
+        {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "biomes": "#affogatocore:fletcher_logs/spruce"
+          }
+        },
+        {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "biomes": "#affogatocore:fletcher_logs/birch"
+          }
+        },
+        {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "biomes": "#affogatocore:fletcher_logs/dark_oak"
+          }
+        },
+        {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "biomes": "#affogatocore:fletcher_logs/pale_oak"
+          }
+        },
+        {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "biomes": "#affogatocore:fletcher_logs/jungle"
+          }
+        },
+        {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "biomes": "#affogatocore:fletcher_logs/acacia"
+          }
+        },
+        {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "biomes": "#affogatocore:fletcher_logs/mangrove"
+          }
+        },
+        {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "biomes": "#affogatocore:fletcher_logs/cherry"
+          }
+        },
+        {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "biomes": "#affogatocore:fletcher_logs/poplar"
+          }
+        }
+      ]
+    }
+  }
+}

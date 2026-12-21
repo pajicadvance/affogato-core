@@ -1,1 +1,6 @@
-- Added fix for guard villager hats in [FMRP](https://modrinth.com/resourcepack/freshly-modded).
+- Added Villager Wedding Rings. Villagers only breed after a player who has their trust gives one a Wedding Ring, which engages it to the nearest trusting adult villager. Engaged villagers only breed with each other, each ring allows one birth, a couple that had a child can't be engaged again, and the birth improves the parents' opinion of the player.
+- Added configurable chances for villager twins and triplets.
+- Added Affogato Villager Trade Rebalance, which removes the Cleric's Bottle o' Enchanting trade, the Farmer's Golden Carrot trade, and the Butcher's Dried Kelp Block trade, and replaces the Fletcher's stick trade with 16 logs of the wood that grows in the villager's biome. If Farmer's Delight is present, the Butcher sells 1 Ham for 3 emeralds in place of the Dried Kelp Block trade.
+- Added configurable cost multipliers for villager trades selling enchanted books and items, trades selling unenchanted gear, and trades buying farming produce.
+- Added Hold My Items stab animations for Farmer's Delight knives and the Enderscape dagger.
+- Removed Affogato Wandering Trader Trades.

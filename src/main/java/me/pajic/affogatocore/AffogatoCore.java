@@ -10,6 +10,7 @@ import me.pajic.affogatocore.item.ModItems;
 import me.pajic.affogatocore.mixson.MixsonInitializer;
 import me.pajic.affogatocore.performance.ModTicketTypes;
 import me.pajic.affogatocore.recipe.ExampleCraftingRecipe;
+import me.pajic.affogatocore.villager.VillagerWeddings;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
@@ -32,6 +33,7 @@ public class AffogatoCore implements ModInitializer {
         ModDataPacks.init();
         ItemStatModifications.init();
         RightClickHarvest.init();
+        VillagerWeddings.init();
         ModTicketTypes.init();
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, id("example_crafting"), ExampleCraftingRecipe.SERIALIZER);
         if (Preset.detect(CONFIG)) CONFIG.save();

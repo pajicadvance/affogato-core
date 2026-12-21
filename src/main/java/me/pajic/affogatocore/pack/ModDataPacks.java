@@ -18,16 +18,16 @@ public class ModDataPacks {
                     "recipe_additions/fd", "Recipe additions - Farmer's Delight integration"
             );
         }
-        if (AffogatoCore.CONFIG.packs.customWanderingTraderTrades.get()) {
-            PackUtil.registerPersistentPack("wandering_trades/vanilla", "Custom wandering trader trades");
-            if (CompatFlags.FD_LOADED) PackUtil.registerPersistentPack(
-                    "wandering_trades/fd", "Custom wandering trader trades - Farmer's Delight integration"
-            );
-        }
         if (AffogatoCore.CONFIG.packs.antiFarmPack.get()) {
             PackUtil.registerPersistentPack("anti_farm/vanilla", "Anti-farm pack");
             if (CompatFlags.DEEPER_DELVINGS_LOADED) PackUtil.registerPersistentPack(
                     "anti_farm/deeper_delvings", "Anti-farm pack - Deeper Delvings integration"
+            );
+        }
+        if (AffogatoCore.CONFIG.packs.villagerTradeRebalance.get()) {
+            PackUtil.registerPersistentPack("villager_trades/vanilla", "Villager trade rebalance");
+            if (CompatFlags.FD_LOADED) PackUtil.registerPersistentPack(
+                    "villager_trades/fd", "Villager trade rebalance - Farmer's Delight integration"
             );
         }
     }

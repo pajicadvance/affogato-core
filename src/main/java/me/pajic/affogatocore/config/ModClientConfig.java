@@ -27,4 +27,5 @@ public class ModClientConfig extends Config {
     public ValidatedBoolean suppressSwapchainOutOfDateWarning = new ValidatedBoolean(false);
     public ValidatedBoolean jeiMissingRecipes = new ValidatedBoolean(false);
     public ValidatedBoolean langOverrides = new ValidatedBoolean(false);
+    public ValidatedBoolean holdMyItemsStabAnimations = new ValidatedBoolean(false);
 }

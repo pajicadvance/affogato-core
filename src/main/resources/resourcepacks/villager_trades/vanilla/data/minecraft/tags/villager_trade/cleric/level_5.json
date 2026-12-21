@@ -1,0 +1,9 @@
+{
+  "values": [],
+  "fabric:remove": [
+    {
+      "id": "minecraft:cleric/5/emerald_experience_bottle",
+      "required": false
+    }
+  ]
+}

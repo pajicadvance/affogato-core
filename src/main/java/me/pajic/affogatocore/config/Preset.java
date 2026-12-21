@@ -66,7 +66,7 @@ public enum Preset implements EnumTranslatable {
                 config.packs.earlyGameExtension.validateAndSet(true);
                 config.packs.recipeAdditions.validateAndSet(true);
                 config.packs.antiFarmPack.validateAndSet(true);
-                config.packs.customWanderingTraderTrades.validateAndSet(true);
+                config.packs.villagerTradeRebalance.validateAndSet(true);
 
                 // Exhaustion values
                 config.exhaustionValues.attack.validateAndSet(0.5F);
@@ -220,6 +220,12 @@ public enum Preset implements EnumTranslatable {
                 config.misc.guidanceAdvancements.validateAndSet(true);
                 config.misc.smoothOldMinecarts.validateAndSet(true);
                 config.misc.rightClickHarvest.validateAndSet(true);
+                config.misc.villagerWeddingRings.validateAndSet(true);
+                config.misc.villagerTwinChance.validateAndSet(0.2);
+                config.misc.villagerTripletChance.validateAndSet(0.05);
+                config.misc.enchantedTradeCostMultiplier.validateAndSet(3.0);
+                config.misc.gearTradeCostMultiplier.validateAndSet(2.0);
+                config.misc.produceTradeCostMultiplier.validateAndSet(2.0);
 
                 config.performance.fastEntityCollisions.validateAndSet(true);
                 config.performance.avoidChunkGenerationWaits.validateAndSet(true);
@@ -230,7 +236,7 @@ public enum Preset implements EnumTranslatable {
                 config.packs.earlyGameExtension.validateAndSet(false);
                 config.packs.recipeAdditions.validateAndSet(false);
                 config.packs.antiFarmPack.validateAndSet(false);
-                config.packs.customWanderingTraderTrades.validateAndSet(false);
+                config.packs.villagerTradeRebalance.validateAndSet(false);
 
                 // Exhaustion values
                 config.exhaustionValues.attack.validateAndSet(0.1F);
@@ -315,6 +321,12 @@ public enum Preset implements EnumTranslatable {
                 config.misc.guidanceAdvancements.validateAndSet(false);
                 config.misc.smoothOldMinecarts.validateAndSet(false);
                 config.misc.rightClickHarvest.validateAndSet(false);
+                config.misc.villagerWeddingRings.validateAndSet(false);
+                config.misc.villagerTwinChance.validateAndSet(0.0);
+                config.misc.villagerTripletChance.validateAndSet(0.0);
+                config.misc.enchantedTradeCostMultiplier.validateAndSet(1.0);
+                config.misc.gearTradeCostMultiplier.validateAndSet(1.0);
+                config.misc.produceTradeCostMultiplier.validateAndSet(1.0);
 
                 config.performance.fastEntityCollisions.validateAndSet(false);
                 config.performance.avoidChunkGenerationWaits.validateAndSet(false);

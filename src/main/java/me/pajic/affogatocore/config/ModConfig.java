@@ -105,7 +105,7 @@ public class ModConfig extends Config {
         public ValidatedBoolean earlyGameExtension = new ValidatedBoolean(false);
         public ValidatedBoolean recipeAdditions = new ValidatedBoolean(false);
         public ValidatedBoolean antiFarmPack = new ValidatedBoolean(false);
-        public ValidatedBoolean customWanderingTraderTrades = new ValidatedBoolean(false);
+        public ValidatedBoolean villagerTradeRebalance = new ValidatedBoolean(false);
     }
 
     public static class ExhaustionValues extends ConfigSection {
@@ -204,6 +204,14 @@ public class ModConfig extends Config {
         public ValidatedBoolean guidanceAdvancements = new ValidatedBoolean(false);
         public ValidatedBoolean smoothOldMinecarts = new ValidatedBoolean(false);
         public ValidatedBoolean rightClickHarvest = new ValidatedBoolean(false);
+        public ValidatedBoolean villagerWeddingRings = new ValidatedBoolean(false);
+        public ValidatedInt weddingRingReputation = new ValidatedInt(20, 100, -100);
+        public ValidatedInt weddingRingReputationReward = new ValidatedInt(5, 25, 0);
+        public ValidatedDouble villagerTwinChance = new ValidatedDouble(0.0, 1, 0);
+        public ValidatedDouble villagerTripletChance = new ValidatedDouble(0.0, 1, 0);
+        public ValidatedDouble enchantedTradeCostMultiplier = new ValidatedDouble(1.0, 10, 0.1);
+        public ValidatedDouble gearTradeCostMultiplier = new ValidatedDouble(1.0, 10, 0.1);
+        public ValidatedDouble produceTradeCostMultiplier = new ValidatedDouble(1.0, 10, 0.1);
     }
 
     public static class ModIntegration extends ConfigSection {

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "wedding_bells": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "affogatocore:wedding_ring"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.affogatocore.wedding_bells.description"
+    },
+    "icon": {
+      "id": "affogatocore:wedding_ring"
+    },
+    "title": {
+      "translate": "advancements.affogatocore.wedding_bells.title"
+    }
+  },
+  "requirements": [
+    [
+      "wedding_bells"
+    ]
+  ]
+}

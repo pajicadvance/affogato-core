@@ -19,6 +19,7 @@ public class CompatFlags {
     public static final boolean TIERED_BACKPACKS_LOADED = FabricLoader.getInstance().isModLoaded("tiered_backpacks");
     public static final boolean TOOL_POUCH_LOADED = FabricLoader.getInstance().isModLoaded("toolpouch");
     public static final boolean IRIS_LOADED = FabricLoader.getInstance().isModLoaded("iris");
+    public static final boolean HOLD_MY_ITEMS_LOADED = FabricLoader.getInstance().isModLoaded("hmi_animations");
     public static final boolean FD_LOADED = FabricLoader.getInstance().isModLoaded("farmersdelight");
     public static final boolean ENDERSCAPE_LOADED = FabricLoader.getInstance().isModLoaded("enderscape");
     public static final boolean PENCHANT_LOADED = FabricLoader.getInstance().isModLoaded("penchant");

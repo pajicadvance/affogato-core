@@ -1,0 +1,9 @@
+{
+  "values": [],
+  "fabric:remove": [
+    {
+      "id": "minecraft:farmer/5/emerald_golden_carrot",
+      "required": false
+    }
+  ]
+}

@@ -121,7 +121,7 @@ publishMods {
     modrinth {
         projectId = "Q8yzjHI3"
         accessToken = providers.environmentVariable("MR_KEY")
-        minecraftVersions.add("26.4")
+        minecraftVersions.addAll("26.4", "26.4.1")
         environment = CLIENT_AND_SERVER
         requires("fabric-api", "fzzy-config", "mixson")
         optional("modmenu")

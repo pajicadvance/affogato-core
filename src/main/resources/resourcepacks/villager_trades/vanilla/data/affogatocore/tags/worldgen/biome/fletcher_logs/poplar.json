@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:dappled_forest",
+    {
+      "id": "#clifftree:is_poplar_forest",
+      "required": false
+    }
+  ]
+}

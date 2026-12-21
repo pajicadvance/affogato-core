@@ -36,6 +36,9 @@ Features:
 - Suppress the log warning about world generation reading outside its write zone.
 - Restore client interpolation for minecarts using the old movement behavior while the experimental minecart movement is enabled (as with Audaki Cart Engine), which otherwise makes them snap between position updates.
 - Right-click crop harvest, supports Farmer's Delight crops.
+- Villager Wedding Rings: Villagers only breed after a player gives one of them a Wedding Ring, on top of the usual food and free bed. Both villagers need a certain amount of gossip with that player. Each ring allows one birth, and a couple that had a child can't be engaged again.
+- Villager twins and triplets: Configurable chances for villager breeding to produce twins or triplets.
+- Villager trade cost multipliers: Configurable multipliers for the emerald cost of trades selling enchanted books and items, the emerald cost of trades selling unenchanted tools, weapons and armor, and the amount of farming produce villagers want for one emerald.
 - Night Vision Nuke: Makes night vision unobtainable in survival by removing its brewing recipes, replacing it with invisibility in loot and suspicious stew, and removing it from advancement requirements.
 - Hard Difficulty Default: Difficulty on create world screen defaults to Hard and freshly created servers default to Hard in server.properties.
 - Guidance Advancements: Adds advancements and rewrites vanilla advancement descriptions to explain gameplay changes made by other features and supported mods. Each one is only added when the feature or mod it describes is enabled.
@@ -79,11 +82,14 @@ Packs (toggleable via config):
     - Increases the amount of quartz dropped from quartz ore.
     - Prevents using wool, blaze rods, and dried kelp blocks as fuel.
     - If Rewithered is present, matches wither skeleton wither arrow drops to stray and bogged tipped arrow drops.
+- Affogato Villager Trade Rebalance:
+    - Removes the Cleric's Bottle o' Enchanting trade, the Farmer's Golden Carrot trade and the Butcher's Dried Kelp Block trade.
+    - Replaces the Fletcher's stick trade with a trade for 16 logs of the wood that grows in the villager's biome, falling back to oak.
+    - If Farmer's Delight is present, the Butcher sells 1 Ham for 3 emeralds in place of the Dried Kelp Block trade.
 - Affogato Recipe Additions:
     - Allows crafting crying obsidian by combining obsidian and a ghast tear.
     - Allows crafting glowstone dust by combining redstone and blaze powder.
     - If Farmer's Delight is present, replaces the cake recipe with one using milk bottles, sugar, sweet berries, an egg, pie crust and apple cider.
-- Affogato Wandering Trader Trades: 
-    - Replaces wandering trader trades with custom trades.
+- Hold My Items Stab Animations (client config): If Hold My Items is present, attacking with Farmer's Delight knives and the Enderscape dagger plays a stabbing animation.
 - Affogato Language Overrides (client config):
     - Replaces certain item names and item descriptions.

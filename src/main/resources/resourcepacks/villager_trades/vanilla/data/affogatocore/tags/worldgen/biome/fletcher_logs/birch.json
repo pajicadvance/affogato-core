@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:is_birch_forest",
+    {
+      "id": "#clifftree:birch_forests",
+      "required": false
+    }
+  ]
+}

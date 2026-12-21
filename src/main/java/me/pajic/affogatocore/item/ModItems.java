@@ -9,6 +9,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ToolMaterial;
 
 public class ModItems {
@@ -41,6 +42,9 @@ public class ModItems {
             "flint_spear", new Item.Properties().spear(FLINT, 0.65F, 0.7F, 0.75F, 5.0F, 14.0F, 10.0F, 5.1F, 15.0F, 4.6F)
     );
     public static final Item FLINT_AXE_HEAD = registerEarlyGameChangesItem("flint_axe_head", new Item.Properties());
+    public static final Item WEDDING_RING = registerModItem(
+            "wedding_ring", new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON), AffogatoCore.CONFIG.misc.villagerWeddingRings.get()
+    );
 
     public static void init() {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries ->
@@ -51,6 +55,9 @@ public class ModItems {
             entries.insertBefore(Items.COPPER_SWORD, FLINT_SWORD);
             entries.insertBefore(Items.COPPER_SPEAR, FLINT_SPEAR);
         });
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries ->
+                entries.insertAfter(Items.NAME_TAG, WEDDING_RING)
+        );
     }
 
     private static Item registerEarlyGameChangesItem(String name, Item.Properties properties) {

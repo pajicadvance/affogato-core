@@ -124,6 +124,7 @@ public class GuidanceAdvancementEvents {
         newAdvancement("adventure/cold_storage", () -> config().loot.frostWalkerInIceBox.get());
         newAdvancement("adventure/cursed_riches", () -> config().loot.cursesOnlyInDesertPyramids.get());
         newAdvancement("husbandry/seasonal_worker", () -> CompatFlags.SERENE_SEASONS_LOADED);
+        newAdvancement("husbandry/wedding_bells", () -> config().misc.villagerWeddingRings.get());
     }
 
     private static void editDescription(String target, Supplier<String> key, BooleanSupplier condition) {
