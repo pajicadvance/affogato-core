@@ -1,1 +1,1 @@
-- Added Affogato Structure Shulker Box Replacement, which replaces shulker boxes in End structures with Purpur Reliquaries if Deeper Delvings is present.
+- Fixed loot replacements replacing items in mob equipment loot tables.

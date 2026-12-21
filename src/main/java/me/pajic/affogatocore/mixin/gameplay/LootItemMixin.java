@@ -2,6 +2,7 @@ package me.pajic.affogatocore.mixin.gameplay;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import me.pajic.affogatocore.AffogatoCore;
+import me.pajic.affogatocore.util.EquipmentLoot;
 import me.pajic.affogatocore.util.LootEntryReplacement;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
@@ -32,6 +33,7 @@ public abstract class LootItemMixin {
             String stackItemIdString = stackItemId.toString();
             for (LootEntryReplacement replacement : AffogatoCore.CONFIG.loot.lootEntryReplacements.get()) {
                 if (!replacement.originalItem.get().equals(stackItemIdString)) continue;
+                if (EquipmentLoot.isEquipment(context)) break;
                 Item replacementItem = registry.getValue(Identifier.parse(replacement.replacementItem.get()));
                 if (replacementItem != null) {
                     ItemStack replacementStack = new ItemStack(replacementItem);

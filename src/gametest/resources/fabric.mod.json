@@ -7,6 +7,7 @@
   "entrypoints": {
     "fabric-gametest": [
       "me.pajic.affogatocore.gametest.AxisCollisionGameTests",
+      "me.pajic.affogatocore.gametest.EquipmentLootGameTests",
       "me.pajic.affogatocore.gametest.UnverifiedMoveGameTests",
       "me.pajic.affogatocore.gametest.VillagerWeddingGameTests",
       "me.pajic.affogatocore.gametest.VillagerTradeGameTests"

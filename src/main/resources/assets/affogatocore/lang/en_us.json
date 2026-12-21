@@ -55,7 +55,7 @@
   "affogatocore.config.exhaustionValues.throwWeapon.desc": "Exhaustion caused by throwing a trident or a throwable item.",
   "affogatocore.config.loot": "Loot",
   "affogatocore.config.loot.lootEntryReplacements": "Loot Entry Replacements",
-  "affogatocore.config.loot.lootEntryReplacements.desc": "Replace one item with another item in every loot table.",
+  "affogatocore.config.loot.lootEntryReplacements.desc": "Replace one item with another item in every loot table, except those that give equipment to mobs.",
   "affogatocore.config.loot.lootEntryReplacements.originalItem": "Original Item",
   "affogatocore.config.loot.lootEntryReplacements.originalItem.desc": "ID of the item to replace.",
   "affogatocore.config.loot.lootEntryReplacements.replacementItem": "Replacement Item",

@@ -23,6 +23,7 @@
     "food.FoodDataMixin",
     "gameplay.BlocksMixin",
     "gameplay.ItemPropertiesMixin",
+    "gameplay.LootContextAccessor",
     "gameplay.LootItemMixin",
     "gameplay.TridentItemMixin",
     "gameplay.VaultBlockMixin",
