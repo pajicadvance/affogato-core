@@ -36,6 +36,7 @@ Features:
 - Suppress the log warning about world generation reading outside its write zone.
 - Restore client interpolation for minecarts using the old movement behavior while the experimental minecart movement is enabled (as with Audaki Cart Engine), which otherwise makes them snap between position updates.
 - Right-click crop harvest, supports Farmer's Delight crops.
+- Prevent duplicating TNT, carpets and rails with pistons.
 - Villager Wedding Rings: Villagers only breed after a player gives one of them a Wedding Ring, on top of the usual food and free bed. Both villagers need a certain amount of gossip with that player. Each ring allows one birth, and a couple that had a child can't be engaged again.
 - Villager twins and triplets: Configurable chances for villager breeding to produce twins or triplets.
 - Villager trade cost multipliers: Configurable multipliers for the emerald cost of trades selling enchanted books and items, the emerald cost of trades selling unenchanted tools, weapons and armor, and the amount of farming produce villagers want for one emerald.

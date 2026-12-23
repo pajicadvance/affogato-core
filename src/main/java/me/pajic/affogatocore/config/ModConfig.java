@@ -205,6 +205,7 @@ public class ModConfig extends Config {
         public ValidatedBoolean guidanceAdvancements = new ValidatedBoolean(false);
         public ValidatedBoolean smoothOldMinecarts = new ValidatedBoolean(false);
         public ValidatedBoolean rightClickHarvest = new ValidatedBoolean(false);
+        public ValidatedBoolean noPistonDuping = new ValidatedBoolean(false);
         public ValidatedBoolean villagerWeddingRings = new ValidatedBoolean(false);
         public ValidatedInt weddingRingReputation = new ValidatedInt(20, 100, -100);
         public ValidatedInt weddingRingReputationReward = new ValidatedInt(5, 25, 0);

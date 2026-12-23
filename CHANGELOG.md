@@ -1,1 +1,1 @@
-- Fixed loot replacements replacing items in mob equipment loot tables.
+- Added an option to prevent duplicating TNT, carpets and rails with pistons.

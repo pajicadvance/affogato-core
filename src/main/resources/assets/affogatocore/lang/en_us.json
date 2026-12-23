@@ -185,6 +185,8 @@
   "affogatocore.config.misc.smoothOldMinecarts.desc": "Restore client interpolation for minecarts using the old movement behavior while the experimental minecart movement is enabled, which otherwise makes them snap between position updates.",
   "affogatocore.config.misc.rightClickHarvest": "Right-Click Harvest",
   "affogatocore.config.misc.rightClickHarvest.desc": "Right-click mature crops, nether wart and cocoa to harvest them and replant them using one of their seeds. Supports Farmer's Delight crops: rice is harvested from its panicles and regrows from the stalk, and tomatoes keep their own picking behavior.",
+  "affogatocore.config.misc.noPistonDuping": "No Piston Duping",
+  "affogatocore.config.misc.noPistonDuping.desc": "Prevent duplicating TNT, carpets and rails with pistons.",
   "affogatocore.config.misc.villagerWeddingRings": "Villager Wedding Rings",
   "affogatocore.config.misc.villagerWeddingRings.desc": "Villagers only breed after a player gives one of them a Wedding Ring, on top of the usual food and free bed. The ring engages that villager to the nearest other adult villager, and both must trust the player. Engaged villagers only breed with each other, each ring allows one birth, and a couple that had a child can never be engaged again, so villages no longer grow on their own. Requires a restart to add or remove the item.",
   "affogatocore.config.misc.weddingRingReputation": "Wedding Ring Reputation",

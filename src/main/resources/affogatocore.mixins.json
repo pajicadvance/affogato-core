@@ -45,6 +45,7 @@
     "misc.AbstractMinecartMixin",
     "misc.EntityInterpolationAccessor",
     "misc.HoglinMixin",
+    "misc.PistonBaseBlockMixin",
     "misc.ReplaceDiskMixin",
     "nightvision.FlowerBlockMixin",
     "performance.EntityCollisionMixin",

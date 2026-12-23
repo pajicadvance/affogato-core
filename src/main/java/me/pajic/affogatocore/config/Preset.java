@@ -221,6 +221,7 @@ public enum Preset implements EnumTranslatable {
                 config.misc.guidanceAdvancements.validateAndSet(true);
                 config.misc.smoothOldMinecarts.validateAndSet(true);
                 config.misc.rightClickHarvest.validateAndSet(true);
+                config.misc.noPistonDuping.validateAndSet(true);
                 config.misc.villagerWeddingRings.validateAndSet(true);
                 config.misc.villagerTwinChance.validateAndSet(0.2);
                 config.misc.villagerTripletChance.validateAndSet(0.05);
@@ -323,6 +324,7 @@ public enum Preset implements EnumTranslatable {
                 config.misc.guidanceAdvancements.validateAndSet(false);
                 config.misc.smoothOldMinecarts.validateAndSet(false);
                 config.misc.rightClickHarvest.validateAndSet(false);
+                config.misc.noPistonDuping.validateAndSet(false);
                 config.misc.villagerWeddingRings.validateAndSet(false);
                 config.misc.villagerTwinChance.validateAndSet(0.0);
                 config.misc.villagerTripletChance.validateAndSet(0.0);
